@@ -129,6 +129,25 @@ ul{
     --radius:18px;
 
 }
+/* ==========================
+GENERAL
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+    background:#F4F7FC;
+    color:#1E293B;
+    overflow-x:hidden;
+
+}
+
 
 /* =========================
    MAIN LAYOUT
@@ -137,11 +156,30 @@ ul{
 .container{
 
     display:flex;
-
     min-height:100vh;
 
-    background:var(--background);
+}
 
+.sidebar{
+
+    width:260px;
+    min-width:260px;
+    background:#0F172A;
+    color:white;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    overflow-y:auto;
+    padding:25px;
+
+}
+
+.main-content{
+
+    margin-left:260px;
+    width:calc(100% - 260px);
+    padding:28px;
 }
 
 /* =========================
@@ -431,13 +469,9 @@ p{
 
 .topbar{
 
-    width:100%;
-
-    height:90px;
-
-    background:#fff;
-
-    border-radius:22px;
+    background:white;
+    border-radius:24px;
+    padding:22px 30px;
 
     display:flex;
 
@@ -445,49 +479,49 @@ p{
 
     align-items:center;
 
-    padding:0 30px;
+    margin-bottom:25px;
 
-    margin-bottom:30px;
-
-    box-shadow:0 8px 25px rgba(15,23,42,.06);
+    box-shadow:0 8px 30px rgba(15,23,42,.05);
 
 }
 
-.topbar-left{
+.page-title{
 
-    display:flex;
-
-    flex-direction:column;
+    width:350px;
 
 }
 
-.page-info h1{
+.page-title h2{
 
-    font-size:30px;
+    font-size:56px;
+
+    line-height:1;
 
     font-weight:700;
 
-    color:#0F172A;
+    margin-bottom:12px;
 
 }
 
-.page-info p{
+.page-title p{
 
-    margin-top:5px;
-
-    font-size:14px;
+    font-size:18px;
 
     color:#64748B;
 
+    line-height:1.6;
+
+    max-width:320px;
+
 }
 
-.topbar-right{
+.top-right{
 
     display:flex;
 
     align-items:center;
 
-    gap:20px;
+    gap:18px;
 
 }
 
@@ -495,17 +529,16 @@ p{
 SEARCH
 =========================== */
 
+
 .search-box{
 
-    width:340px;
+    width:430px;
 
-    height:50px;
+    height:58px;
 
-    background:#F8FAFC;
+    border-radius:18px;
 
-    border:1px solid #E2E8F0;
-
-    border-radius:15px;
+    border:1px solid #E5E7EB;
 
     display:flex;
 
@@ -513,13 +546,15 @@ SEARCH
 
     padding:0 18px;
 
+    background:white;
+
 }
 
 .search-box i{
 
     color:#94A3B8;
 
-    margin-right:12px;
+    font-size:22px;
 
 }
 
@@ -529,101 +564,16 @@ SEARCH
 
     outline:none;
 
-    background:transparent;
+    flex:1;
 
-    width:100%;
+    margin-left:15px;
 
-    font-size:15px;
+    font-size:17px;
 
     font-family:Poppins;
 
 }
 
-.search-box input::placeholder{
-
-    color:#94A3B8;
-
-}
-
-/* ===========================
-ICONS
-=========================== */
-
-.icon-btn{
-
-    width:52px;
-
-    height:52px;
-
-    border-radius:15px;
-
-    background:#F8FAFC;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    cursor:pointer;
-
-    transition:.3s;
-
-    position:relative;
-
-    border:1px solid #E2E8F0;
-
-}
-
-.icon-btn:hover{
-
-    background:#2563EB;
-
-    color:white;
-
-    transform:translateY(-2px);
-
-}
-
-.icon-btn i{
-
-    font-size:18px;
-
-}
-
-/* ===========================
-BADGE
-=========================== */
-
-.badge{
-
-    position:absolute;
-
-    top:-6px;
-
-    right:-6px;
-
-    width:20px;
-
-    height:20px;
-
-    background:#EF4444;
-
-    color:white;
-
-    border-radius:50%;
-
-    font-size:11px;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    font-weight:600;
-
-}
 
 /* ===========================
 PROFILE
@@ -684,6 +634,7 @@ PROFILE
 
 }
 
+
 /* ==========================
    KPI GRID
 ========================== */
@@ -702,7 +653,7 @@ PROFILE
    CARD
 ========================== */
 
-.card{
+/*.card{
 
     background:#fff;
 
@@ -731,16 +682,60 @@ PROFILE
     box-shadow:0 18px 35px rgba(15,23,42,.12);
 
 }
+*/
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(5,1fr);
+
+    gap:18px;
+
+    margin-bottom:25px;
+
+}
+
+.card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:20px;
+
+    min-height:155px;
+
+    box-shadow:0 8px 30px rgba(15,23,42,.05);
+
+}
+
+.card h2{
+
+    font-size:46px;
+
+    margin:10px 0;
+
+}
+
+.card p{
+
+    color:#64748B;
+
+    font-size:14px;
+
+}
 
 /* ==========================
    ICON
 ========================== */
 
-.card-icon{
 
-    width:70px;
+.icon-btn{
 
-    height:70px;
+    width:58px;
+
+    height:58px;
 
     border-radius:18px;
 
@@ -750,41 +745,51 @@ PROFILE
 
     align-items:center;
 
-    font-size:28px;
+    background:#F8FAFC;
 
-    color:#fff;
+    font-size:22px;
 
-}
+    cursor:pointer;
 
-/* Colors */
-
-.blue{
-
-    background:#2563EB;
+    position:relative;
 
 }
 
-.green{
+/* badge hidden */
 
-    background:#22C55E;
+.notification-badge{
 
-}
-
-.orange{
-
-    background:#F59E0B;
+    display:none;
 
 }
 
-.red{
+/* only show if unread */
+
+.notification-badge.show{
+
+    display:flex;
+
+    position:absolute;
+
+    top:-6px;
+
+    right:-4px;
+
+    width:24px;
+
+    height:24px;
+
+    border-radius:50%;
 
     background:#EF4444;
 
-}
+    color:white;
 
-.purple{
+    justify-content:center;
 
-    background:#8B5CF6;
+    align-items:center;
+
+    font-size:12px;
 
 }
 
@@ -840,7 +845,25 @@ PROFILE
 
     grid-template-columns:2fr 1fr;
 
-    gap:25px;
+    gap:20px;
+
+    margin-top:20px;
+
+}
+
+.chart-card,
+.live-monitor,
+.recent-patients,
+.system-alerts,
+.quick-actions{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:22px;
+
+    box-shadow:0 8px 30px rgba(15,23,42,.05);
 
 }
 
