@@ -1,24 +1,69 @@
 <div class="topbar">
 
-    <div class="page-title">
+    <!-- Left Side -->
 
-        <h2>Dashboard</h2>
+    <div class="topbar-left">
 
-        <p>Real-time overview of all incubators and patients</p>
+        <div class="page-info">
+
+            <h1 id="pageTitle">Dashboard</h1>
+
+            <p>Real-time overview of neonatal incubators and AI monitoring.</p>
+
+        </div>
 
     </div>
 
-    <div class="top-right">
+    <!-- Right Side -->
 
-        <i class="fa-regular fa-bell"></i>
+    <div class="topbar-right">
 
-        <i class="fa-regular fa-calendar"></i>
+        <!-- Search -->
 
-        <div class="datetime">
+        <div class="search-box">
 
-            <span>30 Jul 2026</span>
+            <i class="fa-solid fa-magnifying-glass"></i>
 
-            <small>00:35 AM</small>
+            <input
+                type="text"
+                placeholder="Search patients, incubators..."
+            >
+
+        </div>
+
+        <!-- Notification -->
+
+        <div class="icon-btn notification">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <span class="badge">3</span>
+
+        </div>
+
+        <!-- Settings -->
+
+        <div class="icon-btn">
+
+            <i class="fa-solid fa-gear"></i>
+
+        </div>
+
+        <!-- User -->
+
+        <div class="profile">
+
+            <img
+                src="https://i.pravatar.cc/80?img=12"
+                alt="Doctor">
+
+            <div>
+
+                <h4>Dr. Admin</h4>
+
+                <small>Neonatologist</small>
+
+            </div>
 
         </div>
 
