@@ -114,35 +114,86 @@
 
     <div class="dashboard-row">
 
-        <div class="chart-card">
+    <!-- Left -->
 
-            <div class="section-title">
+    <div class="chart-card">
 
-                <h3>Vital Signs</h3>
+        <div class="section-title">
 
-                <span>Real Time</span>
+            <h3>Vital Signs Trends</h3>
 
-            </div>
-
-            <canvas id="vitalChart"></canvas>
+            <span>Last 2 Hours</span>
 
         </div>
 
-        <div class="chart-card">
+        <canvas id="vitalChart"></canvas>
 
-            <div class="section-title">
+    </div>
 
-                <h3>Patients Status</h3>
+    <!-- Right -->
 
-                <span>Overview</span>
+    <div class="live-monitor">
+
+        <div class="section-title">
+
+            <h3>Live Monitor</h3>
+
+            <span class="live">LIVE</span>
+
+        </div>
+
+        <img
+            src="assets/images/incubator.jpg"
+            class="live-image"
+            alt="Incubator">
+
+        <div class="monitor-grid">
+
+            <div class="monitor-card">
+
+                <small>Heart Rate</small>
+
+                <h2>142</h2>
+
+                <span>bpm</span>
 
             </div>
 
-            <canvas id="statusChart"></canvas>
+            <div class="monitor-card">
+
+                <small>SpO₂</small>
+
+                <h2>96%</h2>
+
+                <span>Normal</span>
+
+            </div>
+
+            <div class="monitor-card">
+
+                <small>Temperature</small>
+
+                <h2>36.7°C</h2>
+
+                <span>Normal</span>
+
+            </div>
+
+            <div class="monitor-card">
+
+                <small>Respiration</small>
+
+                <h2>42</h2>
+
+                <span>bpm</span>
+
+            </div>
 
         </div>
 
     </div>
+
+</div>
         <!-- ===========================
          BOTTOM SECTION
     =========================== -->
@@ -186,74 +237,121 @@
                     <?php
 
                     $stmt = $conn->query("
-                        SELECT
-                            p.first_name,
-                            p.last_name,
-                            p.weight,
-                            p.status,
-                            i.incubator_name
-                        FROM patients p
-                        LEFT JOIN incubators i
-                        ON p.incubator_id=i.id
-                        ORDER BY p.id DESC
-                        LIMIT 5
+                    SELECT
+                    p.id,
+                    p.first_name,
+                    p.last_name,
+                    p.weight,
+                    p.status,
+                    i.incubator_name
+                    FROM patients p
+                    LEFT JOIN incubators i
+                    ON p.incubator_id=i.id
+                    ORDER BY p.id DESC
+                    LIMIT 5
                     ");
 
                     while($row=$stmt->fetch(PDO::FETCH_ASSOC)):
 
+                    $risk = rand(5,90);
+
                     ?>
 
-                    <tr>
+                <tr>
 
-                        <td>
+                    <td>
 
-                            <div class="patient-info">
+                    <div class="patient-cell">
 
-                                <div class="patient-avatar">
+                    <div class="patient-photo">
 
-                                    <?= strtoupper(substr($row['first_name'],0,1)); ?>
+                    <?= strtoupper(substr($row['first_name'],0,1)); ?>
 
-                                </div>
+                    </div>
 
-                                <div>
+                <div>
 
-                                    <strong>
+                <h4><?= htmlspecialchars($row['first_name']." ".$row['last_name']) ?></h4>
 
-                                        <?= htmlspecialchars($row['first_name']." ".$row['last_name']); ?>
+                <small>#NCP-<?= sprintf("%03d",$row['id']) ?></small>
 
-                                    </strong>
+                </div>
 
-                                </div>
+                </div>
 
-                            </div>
+                </td>
 
-                        </td>
+                <td>
 
-                        <td>
+                <span class="incubator-tag">
 
-                            <?= htmlspecialchars($row['incubator_name']); ?>
+                <?= htmlspecialchars($row['incubator_name']) ?>
 
-                        </td>
+                </span>
 
-                        <td>
+                </td>
 
-                            <span class="status-badge <?= strtolower($row['status']); ?>">
+                <td>
 
-                                <?= htmlspecialchars($row['status']); ?>
+                <div class="vital">
 
-                            </span>
+                ❤️ 142
 
-                        </td>
+                </div>
 
-                        <td>
+                </td>
 
-                            <?= htmlspecialchars($row['weight']); ?> kg
+                <td>
 
-                        </td>
+                <div class="vital">
 
-                    </tr>
+                🩸 96%
 
-                    <?php endwhile; ?>
+                </div>
+
+                </td>
+
+                <td>
+
+                <div class="risk">
+
+                <div class="risk-circle">
+
+                <?= $risk ?>%
+
+                </div>
+
+                </div>
+
+                </td>
+
+                <td>
+
+                <span class="status-badge <?= strtolower($row['status']) ?>">
+
+                <?= htmlspecialchars($row['status']) ?>
+
+                </span>
+
+                </td>
+
+                <td>
+
+                <div class="actions">
+
+                <i class="fa-solid fa-eye"></i>
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <i class="fa-solid fa-ellipsis"></i>
+
+                </div>
+
+                </td>
+
+                </tr>
+
+                <?php endwhile; ?>
 
                 </tbody>
 

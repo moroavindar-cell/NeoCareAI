@@ -2,9 +2,10 @@
 $current = $_GET['page'] ?? 'dashboard';
 ?>
 
-<aside class="sidebar">
+<div class="sidebar">
 
     <!-- Logo -->
+
     <div class="logo">
 
         <div class="logo-icon">
@@ -12,41 +13,47 @@ $current = $_GET['page'] ?? 'dashboard';
         </div>
 
         <div class="logo-text">
+
             <h2>NeoCare AI</h2>
+
             <p>Smart Incubator System</p>
+
         </div>
 
     </div>
 
     <!-- Main Menu -->
+
     <div class="menu-title">
+
         MAIN MENU
+
     </div>
 
     <ul class="menu">
 
-        <li class="<?= ($current == 'dashboard') ? 'active' : '' ?>">
+        <li class="<?= $current=='dashboard'?'active':'';?>">
             <a href="index.php?page=dashboard">
                 <i class="fa-solid fa-chart-line"></i>
                 <span>Dashboard</span>
             </a>
         </li>
 
-        <li class="<?= ($current == 'patients') ? 'active' : '' ?>">
+        <li class="<?= $current=='patients'?'active':'';?>">
             <a href="index.php?page=patients">
                 <i class="fa-solid fa-baby"></i>
                 <span>Patients</span>
             </a>
         </li>
 
-        <li class="<?= ($current == 'monitoring') ? 'active' : '' ?>">
+        <li class="<?= $current=='monitoring'?'active':'';?>">
             <a href="index.php?page=monitoring">
                 <i class="fa-solid fa-heart-pulse"></i>
                 <span>Monitoring</span>
             </a>
         </li>
 
-        <li class="<?= ($current == 'incubators') ? 'active' : '' ?>">
+        <li class="<?= $current=='incubators'?'active':'';?>">
             <a href="index.php?page=incubators">
                 <i class="fa-solid fa-bed-pulse"></i>
                 <span>Incubators</span>
@@ -55,70 +62,116 @@ $current = $_GET['page'] ?? 'dashboard';
 
     </ul>
 
-    <!-- Management -->
-
     <div class="menu-title">
+
         MANAGEMENT
+
     </div>
 
     <ul class="menu">
 
-        <li class="<?= ($current == 'ai') ? 'active' : '' ?>">
+        <li class="<?= $current=='ai'?'active':'';?>">
             <a href="index.php?page=ai">
+
                 <i class="fa-solid fa-brain"></i>
+
                 <span>AI Analysis</span>
+
+                <span class="menu-badge">
+
+                    AI
+
+                </span>
+
             </a>
         </li>
 
-        <li class="<?= ($current == 'alerts') ? 'active' : '' ?>">
+        <li class="<?= $current=='alerts'?'active':'';?>">
+
             <a href="index.php?page=alerts">
+
                 <i class="fa-solid fa-bell"></i>
+
                 <span>Alerts</span>
+
+                <span class="alert-count">
+
+                    2
+
+                </span>
+
             </a>
+
         </li>
 
-        <li class="<?= ($current == 'reports') ? 'active' : '' ?>">
+        <li class="<?= $current=='reports'?'active':'';?>">
+
             <a href="index.php?page=reports">
-                <i class="fa-solid fa-chart-column"></i>
+
+                <i class="fa-solid fa-file-lines"></i>
+
                 <span>Reports</span>
+
             </a>
+
         </li>
 
-        <li class="<?= ($current == 'history') ? 'active' : '' ?>">
+        <li class="<?= $current=='history'?'active':'';?>">
+
             <a href="index.php?page=history">
+
                 <i class="fa-solid fa-clock-rotate-left"></i>
+
                 <span>History</span>
+
             </a>
+
         </li>
 
-        <li class="<?= ($current == 'users') ? 'active' : '' ?>">
-            <a href="index.php?page=users">
-                <i class="fa-solid fa-user-doctor"></i>
-                <span>Users</span>
-            </a>
-        </li>
+        <li class="<?= $current=='settings'?'active':'';?>">
 
-        <li class="<?= ($current == 'settings') ? 'active' : '' ?>">
             <a href="index.php?page=settings">
+
                 <i class="fa-solid fa-gear"></i>
+
                 <span>Settings</span>
+
             </a>
+
+        </li>
+
+        <li class="<?= $current=='users'?'active':'';?>">
+
+            <a href="index.php?page=users">
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>Users</span>
+
+            </a>
+
         </li>
 
     </ul>
 
-    <!-- Logout -->
-
     <div class="sidebar-footer">
 
-        <a href="logout.php" class="logout-btn">
+        <div class="system-box">
 
-            <i class="fa-solid fa-right-from-bracket"></i>
+            <h4>AI Powered</h4>
 
-            <span>Logout</span>
+            <p>NeoCare Platform</p>
 
-        </a>
+            <div class="online">
+
+                <span></span>
+
+                System Online
+
+            </div>
+
+        </div>
 
     </div>
 
-</aside>
+</div>

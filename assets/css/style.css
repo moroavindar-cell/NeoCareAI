@@ -1196,3 +1196,344 @@ PROFILE
     background:#F59E0B;
 
 }
+/* ==========================
+LIVE MONITOR
+========================== */
+
+.live-monitor{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:22px;
+
+    box-shadow:0 10px 25px rgba(15,23,42,.06);
+
+}
+
+.live{
+
+    background:#DCFCE7;
+
+    color:#16A34A;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+.live-image{
+
+    width:100%;
+
+    border-radius:18px;
+
+    margin:15px 0;
+
+    height:180px;
+
+    object-fit:cover;
+
+}
+
+.monitor-grid{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+}
+
+.monitor-card{
+
+    background:#F8FAFC;
+
+    border-radius:15px;
+
+    padding:18px;
+
+    text-align:center;
+
+}
+
+.monitor-card small{
+
+    color:#64748B;
+
+}
+
+.monitor-card h2{
+
+    margin:8px 0;
+
+    color:#2563EB;
+
+}
+/* ===========================
+PATIENT TABLE V2
+===========================*/
+
+.patient-cell{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+.patient-photo{
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+background:#2563EB;
+
+color:#fff;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:22px;
+
+font-weight:700;
+
+}
+
+.patient-cell h4{
+
+font-size:16px;
+
+margin-bottom:4px;
+
+}
+
+.patient-cell small{
+
+color:#94A3B8;
+
+}
+
+.incubator-tag{
+
+background:#EEF4FF;
+
+color:#2563EB;
+
+padding:8px 14px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+.vital{
+
+font-weight:600;
+
+font-size:15px;
+
+}
+
+.risk{
+
+display:flex;
+
+justify-content:center;
+
+}
+
+.risk-circle{
+
+width:48px;
+
+height:48px;
+
+border-radius:50%;
+
+background:#ECFDF5;
+
+color:#16A34A;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:13px;
+
+font-weight:700;
+
+}
+
+.actions{
+
+display:flex;
+
+gap:10px;
+
+}
+
+.actions i{
+
+width:38px;
+
+height:38px;
+
+background:#F8FAFC;
+
+border-radius:12px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.actions i:hover{
+
+background:#2563EB;
+
+color:#fff;
+
+}
+/* ==========================
+MENU BADGE
+========================== */
+
+.menu li a{
+
+display:flex;
+
+align-items:center;
+
+width:100%;
+
+}
+
+.menu-badge{
+
+margin-left:auto;
+
+background:#2563EB;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+font-size:11px;
+
+font-weight:700;
+
+color:white;
+
+}
+
+.alert-count{
+
+margin-left:auto;
+
+background:#EF4444;
+
+width:24px;
+
+height:24px;
+
+border-radius:50%;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+font-size:11px;
+
+font-weight:700;
+
+color:white;
+
+}
+
+/* ==========================
+SYSTEM BOX
+========================== */
+
+.system-box{
+
+margin-top:30px;
+
+padding:20px;
+
+border-radius:20px;
+
+background:linear-gradient(135deg,#2563EB,#1D4ED8);
+
+color:#fff;
+
+}
+
+.system-box h4{
+
+margin-bottom:8px;
+
+}
+
+.system-box p{
+
+color:#E2E8F0;
+
+font-size:13px;
+
+margin-bottom:20px;
+
+}
+
+.online{
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
+
+font-size:13px;
+
+}
+
+.online span{
+
+width:10px;
+
+height:10px;
+
+background:#22C55E;
+
+border-radius:50%;
+
+}
