@@ -11,4 +11,4 @@ COPY . /app
 
 EXPOSE 80
 
-CMD ["frankenphp", "run", "--root", "/app"]
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
