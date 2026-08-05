@@ -203,3 +203,46 @@ DASHBOARD CARDS
     color:#8b5cf6;
 
 }
+.page-header{
+    margin-bottom:25px;
+}
+
+.page-header h1{
+    font-size:40px;
+    color:#173B72;
+}
+
+.page-header p{
+    color:#777;
+}
+
+.patients-table{
+
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.patients-table th{
+
+    background:#173B72;
+    color:white;
+    padding:15px;
+    text-align:left;
+
+}
+
+.patients-table td{
+
+    padding:15px;
+    border-bottom:1px solid #eee;
+
+}
+
+.patients-table tr:hover{
+
+    background:#f7f9fc;
+
+}

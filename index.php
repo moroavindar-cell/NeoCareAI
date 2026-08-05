@@ -1,6 +1,8 @@
 <?php
+
 require_once "includes/config.php";
 include "includes/header.php";
+
 ?>
 
 <div class="container">
@@ -11,39 +13,33 @@ include "includes/header.php";
 
         <?php include "includes/navbar.php"; ?>
 
-        <?php include "includes/dashboard_cards.php"; ?>
+        <?php
+
+        $page = $_GET['page'] ?? 'dashboard';
+
+        $allowed_pages = [
+            'dashboard',
+            'patients',
+            'monitoring',
+            'incubators',
+            'alerts',
+            'ai',
+            'reports',
+            'history',
+            'settings',
+            'users'
+        ];
+
+        if (!in_array($page, $allowed_pages)) {
+            $page = 'dashboard';
+        }
+
+        include "pages/" . $page . ".php";
+
+        ?>
 
     </div>
 
 </div>
 
-<script>
-
-function loadDashboard() {
-
-    fetch("api/dashboard_stats.php")
-        .then(response => response.json())
-        .then(data => {
-
-            document.getElementById("totalPatients").textContent = data.patients;
-            document.getElementById("stablePatients").textContent = data.stable;
-            document.getElementById("warningPatients").textContent = data.warning;
-            document.getElementById("criticalPatients").textContent = data.critical;
-            document.getElementById("totalIncubators").textContent = data.incubators;
-
-        })
-        .catch(error => console.error("Dashboard Error:", error));
-
-}
-
-// أول تحميل
-loadDashboard();
-
-// تحديث كل ثانية
-setInterval(loadDashboard, 1000);
-
-</script>
-
-<?php
-include "includes/footer.php";
-?>
+<?php include "includes/footer.php"; ?>

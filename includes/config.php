@@ -3,6 +3,8 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
+session_start();
+
 try {
 
     $databaseUrl = getenv("DATABASE_URL");
@@ -26,9 +28,10 @@ try {
     );
 
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 
 } catch (Exception $e) {
 
-    die($e->getMessage());
+    die("Database Error : " . $e->getMessage());
 
 }
