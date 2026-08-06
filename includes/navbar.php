@@ -6,9 +6,11 @@
 
         <div class="page-info">
 
-            <h1 id="pageTitle">Dashboard</h1>
+            <h1>Dashboard</h1>
 
-            <p>Real-time overview of neonatal incubators and AI monitoring.</p>
+            <p>
+                Real-time overview of neonatal incubators and AI monitoring.
+            </p>
 
         </div>
 
@@ -26,42 +28,50 @@
 
             <input
                 type="text"
-                placeholder="Search patients, incubators..."
-            >
+                id="searchInput"
+                placeholder="Search patients, incubators...">
 
         </div>
 
         <!-- Notification -->
 
-        <div class="icon-btn notification">
+        <button class="icon-btn" id="notificationButton">
 
             <i class="fa-regular fa-bell"></i>
 
-            <span class="badge">3</span>
+            <!-- يظهر فقط عند وجود إشعار -->
 
-        </div>
+            <span
+                id="notificationBadge"
+                class="notification-badge">
+
+                3
+
+            </span>
+
+        </button>
 
         <!-- Settings -->
 
-        <div class="icon-btn">
+        <button class="icon-btn">
 
             <i class="fa-solid fa-gear"></i>
 
-        </div>
+        </button>
 
         <!-- User -->
 
         <div class="profile">
 
             <img
-                src="https://i.pravatar.cc/80?img=12"
+                src="assets/images/doctor.jpg"
                 alt="Doctor">
 
             <div>
 
                 <h4>Dr. Admin</h4>
 
-                <small>Neonatologist</small>
+                <small>Neonatal Specialist</small>
 
             </div>
 
@@ -70,3 +80,29 @@
     </div>
 
 </div>
+
+<script>
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    const badge=document.getElementById("notificationBadge");
+
+    // إذا لم توجد إشعارات لا نظهر الرقم
+
+    let unread=0;
+
+    if(unread>0){
+
+        badge.classList.add("show");
+
+        badge.innerHTML=unread;
+
+    }else{
+
+        badge.classList.remove("show");
+
+    }
+
+});
+
+</script>

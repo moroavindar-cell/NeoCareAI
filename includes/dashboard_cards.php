@@ -1,191 +1,212 @@
-<!-- ===========================
-     DASHBOARD HEADER
-=========================== -->
+<?php
 
-<div class="dashboard">
+// Dashboard Cards
+?>
 
-    <!-- KPI CARDS -->
+<!-- ======================================================
+KPI CARDS
+====================================================== -->
 
-    <div class="cards-grid">
+<div class="kpi-grid">
 
-        <!-- Patients -->
+    <!-- Patients -->
 
-        <div class="card">
+    <div class="kpi-card blue">
 
-            <div class="card-icon blue">
-                <i class="fa-solid fa-baby"></i>
-            </div>
-
-            <div class="card-content">
-
-                <h4>Total Patients</h4>
-
-                <h2 id="totalPatients">0</h2>
-
-                <span>Registered babies</span>
-
-            </div>
-
+        <div class="kpi-icon">
+            <i class="fa-solid fa-baby"></i>
         </div>
 
-        <!-- Stable -->
+        <div class="kpi-content">
 
-        <div class="card">
+            <span>Total Patients</span>
 
-            <div class="card-icon green">
-                <i class="fa-solid fa-heart-circle-check"></i>
-            </div>
+            <h2 id="totalPatients">0</h2>
 
-            <div class="card-content">
-
-                <h4>Stable</h4>
-
-                <h2 id="stablePatients">0</h2>
-
-                <span>Healthy newborns</span>
-
-            </div>
-
-        </div>
-
-        <!-- Warning -->
-
-        <div class="card">
-
-            <div class="card-icon orange">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-
-            <div class="card-content">
-
-                <h4>Warning</h4>
-
-                <h2 id="warningPatients">0</h2>
-
-                <span>Need attention</span>
-
-            </div>
-
-        </div>
-
-        <!-- Critical -->
-
-        <div class="card">
-
-            <div class="card-icon red">
-                <i class="fa-solid fa-heart-pulse"></i>
-            </div>
-
-            <div class="card-content">
-
-                <h4>Critical</h4>
-
-                <h2 id="criticalPatients">0</h2>
-
-                <span>Immediate care</span>
-
-            </div>
-
-        </div>
-
-        <!-- Incubators -->
-
-        <div class="card">
-
-            <div class="card-icon purple">
-                <i class="fa-solid fa-bed-pulse"></i>
-            </div>
-
-            <div class="card-content">
-
-                <h4>Incubators</h4>
-
-                <h2 id="totalIncubators">0</h2>
-
-                <span>Connected devices</span>
-
-            </div>
+            <small>Registered newborns</small>
 
         </div>
 
     </div>
 
-    <!-- CHARTS -->
+    <!-- Stable -->
 
-    <div class="dashboard-row">
+    <div class="kpi-card green">
 
-    <!-- Left -->
-
-    <div class="chart-card">
-
-        <div class="section-title">
-
-            <h3>Vital Signs Trends</h3>
-
-            <span>Last 2 Hours</span>
-
+        <div class="kpi-icon">
+            <i class="fa-solid fa-heart-circle-check"></i>
         </div>
 
-        <canvas id="vitalChart"></canvas>
+        <div class="kpi-content">
+
+            <span>Stable</span>
+
+            <h2 id="stablePatients">0</h2>
+
+            <small>Healthy babies</small>
+
+        </div>
 
     </div>
 
-    <!-- Right -->
+    <!-- Warning -->
 
-    <div class="live-monitor">
+    <div class="kpi-card orange">
 
-        <div class="section-title">
+        <div class="kpi-icon">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
 
-            <h3>Live Monitor</h3>
+        <div class="kpi-content">
 
-            <span class="live">LIVE</span>
+            <span>Warning</span>
+
+            <h2 id="warningPatients">0</h2>
+
+            <small>Need attention</small>
 
         </div>
 
-        <img
-            src="assets/images/incubator.jpg"
-            class="live-image"
-            alt="Incubator">
+    </div>
 
-        <div class="monitor-grid">
+    <!-- Critical -->
 
-            <div class="monitor-card">
+    <div class="kpi-card red">
 
-                <small>Heart Rate</small>
+        <div class="kpi-icon">
+            <i class="fa-solid fa-heart-pulse"></i>
+        </div>
 
-                <h2>142</h2>
+        <div class="kpi-content">
 
-                <span>bpm</span>
+            <span>Critical</span>
+
+            <h2 id="criticalPatients">0</h2>
+
+            <small>Emergency cases</small>
+
+        </div>
+
+    </div>
+
+    <!-- Incubators -->
+
+    <div class="kpi-card purple">
+
+        <div class="kpi-icon">
+            <i class="fa-solid fa-bed-pulse"></i>
+        </div>
+
+        <div class="kpi-content">
+
+            <span>Incubators</span>
+
+            <h2 id="totalIncubators">0</h2>
+
+            <small>Connected devices</small>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ======================================================
+FIRST ROW
+====================================================== -->
+
+<div class="dashboard-body">
+
+    <!-- LEFT COLUMN -->
+
+    <div class="dashboard-left-column">
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h3>Vital Signs Trends</h3>
+
+                <select>
+
+                    <option>Today</option>
+                    <option>Yesterday</option>
+                    <option>Last 7 Days</option>
+
+                </select>
 
             </div>
 
-            <div class="monitor-card">
+            <canvas id="vitalChart"></canvas>
 
-                <small>SpO₂</small>
+        </div>
 
-                <h2>96%</h2>
+    </div>
 
-                <span>Normal</span>
+    <!-- RIGHT COLUMN -->
+
+    <div class="dashboard-right-column">
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h3>Live Monitor</h3>
+
+                <span class="live-tag">
+
+                    ● LIVE
+
+                </span>
 
             </div>
 
-            <div class="monitor-card">
+            <img
+                src="assets/images/incubator.jpg"
+                class="live-image"
+                alt="Incubator">
 
-                <small>Temperature</small>
+            <div class="live-grid">
 
-                <h2>36.7°C</h2>
+                <div>
 
-                <span>Normal</span>
+                    <small>Heart Rate</small>
 
-            </div>
+                    <h2 id="heartRate">142</h2>
 
-            <div class="monitor-card">
+                    <span>bpm</span>
 
-                <small>Respiration</small>
+                </div>
 
-                <h2>42</h2>
+                <div>
 
-                <span>bpm</span>
+                    <small>SpO₂</small>
+
+                    <h2 id="spo2">97%</h2>
+
+                    <span>Normal</span>
+
+                </div>
+
+                <div>
+
+                    <small>Temperature</small>
+
+                    <h2 id="temperature">36.8°C</h2>
+
+                    <span>Normal</span>
+
+                </div>
+
+                <div>
+
+                    <small>Humidity</small>
+
+                    <h2 id="humidity">58%</h2>
+
+                    <span>Optimal</span>
+
+                </div>
 
             </div>
 
@@ -194,262 +215,229 @@
     </div>
 
 </div>
-        <!-- ===========================
-         BOTTOM SECTION
-    =========================== -->
+<!-- ======================================================
+SECOND ROW
+====================================================== -->
 
-    <div class="dashboard-bottom">
+<div class="dashboard-row">
 
-        <!-- ======================
-             RECENT PATIENTS
-        ======================= -->
+    <!-- ================= RECENT PATIENTS ================= -->
 
-        <div class="patients-card">
+    <div class="dashboard-card patients-section">
 
-            <div class="section-title">
+        <div class="card-header">
 
-                <h3>Recent Patients</h3>
+            <h3>Recent Patients</h3>
 
-                <a href="index.php?page=patients">View All</a>
-
-            </div>
-
-            <table class="patients-table">
-
-                <thead>
-
-                    <tr>
-
-                        <th>Patient</th>
-
-                        <th>Incubator</th>
-
-                        <th>Status</th>
-
-                        <th>Weight</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <?php
-
-                    $stmt = $conn->query("
-                    SELECT
-                    p.id,
-                    p.first_name,
-                    p.last_name,
-                    p.weight,
-                    p.status,
-                    i.incubator_name
-                    FROM patients p
-                    LEFT JOIN incubators i
-                    ON p.incubator_id=i.id
-                    ORDER BY p.id DESC
-                    LIMIT 5
-                    ");
-
-                    while($row=$stmt->fetch(PDO::FETCH_ASSOC)):
-
-                    $risk = rand(5,90);
-
-                    ?>
-
-                <tr>
-
-                    <td>
-
-                    <div class="patient-cell">
-
-                    <div class="patient-photo">
-
-                    <?= strtoupper(substr($row['first_name'],0,1)); ?>
-
-                    </div>
-
-                <div>
-
-                <h4><?= htmlspecialchars($row['first_name']." ".$row['last_name']) ?></h4>
-
-                <small>#NCP-<?= sprintf("%03d",$row['id']) ?></small>
-
-                </div>
-
-                </div>
-
-                </td>
-
-                <td>
-
-                <span class="incubator-tag">
-
-                <?= htmlspecialchars($row['incubator_name']) ?>
-
-                </span>
-
-                </td>
-
-                <td>
-
-                <div class="vital">
-
-                ❤️ 142
-
-                </div>
-
-                </td>
-
-                <td>
-
-                <div class="vital">
-
-                🩸 96%
-
-                </div>
-
-                </td>
-
-                <td>
-
-                <div class="risk">
-
-                <div class="risk-circle">
-
-                <?= $risk ?>%
-
-                </div>
-
-                </div>
-
-                </td>
-
-                <td>
-
-                <span class="status-badge <?= strtolower($row['status']) ?>">
-
-                <?= htmlspecialchars($row['status']) ?>
-
-                </span>
-
-                </td>
-
-                <td>
-
-                <div class="actions">
-
-                <i class="fa-solid fa-eye"></i>
-
-                <i class="fa-solid fa-chart-line"></i>
-
-                <i class="fa-solid fa-ellipsis"></i>
-
-                </div>
-
-                </td>
-
-                </tr>
-
-                <?php endwhile; ?>
-
-                </tbody>
-
-            </table>
+            <a href="index.php?page=patients">View All</a>
 
         </div>
 
-        <!-- ======================
-             RIGHT PANEL
-        ======================= -->
+        <table class="patients-table">
 
-        <div class="right-panel">
+            <thead>
 
-            <!-- Alerts -->
+                <tr>
 
-            <div class="alerts-card">
+                    <th>Patient</th>
+                    <th>Incubator</th>
+                    <th>Heart</th>
+                    <th>SpO₂</th>
+                    <th>AI Risk</th>
+                    <th>Status</th>
+                    <th>Action</th>
 
-                <div class="section-title">
+                </tr>
 
-                    <h3>System Alerts</h3>
+            </thead>
 
-                </div>
+            <tbody>
 
-                <div class="alert warning">
+            <?php
 
-                    <i class="fa-solid fa-triangle-exclamation"></i>
+            $stmt = $conn->query("
+                SELECT
+                    p.id,
+                    p.first_name,
+                    p.last_name,
+                    p.status,
+                    i.incubator_name
+                FROM patients p
+                LEFT JOIN incubators i
+                ON p.incubator_id=i.id
+                ORDER BY p.id DESC
+                LIMIT 5
+            ");
 
-                    <div>
+            while($row = $stmt->fetch(PDO::FETCH_ASSOC)):
 
-                        <strong>Temperature Alert</strong>
+                $risk = rand(5,30);
 
-                        <p>Incubator B exceeds threshold.</p>
+            ?>
+
+            <tr>
+
+                <td>
+
+                    <div class="patient-info">
+
+                        <div class="avatar">
+
+                            <?= strtoupper(substr($row["first_name"],0,1)); ?>
+
+                        </div>
+
+                        <div>
+
+                            <strong>
+
+                                <?= htmlspecialchars($row["first_name"]." ".$row["last_name"]); ?>
+
+                            </strong>
+
+                            <small>
+
+                                #NC<?= sprintf("%03d",$row["id"]); ?>
+
+                            </small>
+
+                        </div>
 
                     </div>
 
-                </div>
+                </td>
 
-                <div class="alert danger">
+                <td>
 
-                    <i class="fa-solid fa-heart-pulse"></i>
+                    <?= htmlspecialchars($row["incubator_name"]); ?>
 
-                    <div>
+                </td>
 
-                        <strong>Critical Patient</strong>
+                <td>142 bpm</td>
 
-                        <p>Immediate medical attention required.</p>
+                <td>97%</td>
 
-                    </div>
+                <td>
 
-                </div>
+                    <div class="risk-circle">
 
-                <div class="alert success">
-
-                    <i class="fa-solid fa-circle-check"></i>
-
-                    <div>
-
-                        <strong>System Status</strong>
-
-                        <p>All sensors connected successfully.</p>
+                        <?= $risk ?>%
 
                     </div>
 
-                </div>
+                </td>
+
+                <td>
+
+                    <span class="status <?= strtolower($row["status"]); ?>">
+
+                        <?= htmlspecialchars($row["status"]); ?>
+
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <button class="table-btn">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+                </td>
+
+            </tr>
+
+            <?php endwhile; ?>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- ================= RIGHT COLUMN ================= -->
+
+    <div class="right-column">
+
+        <!-- AI SYSTEM -->
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h3>AI System</h3>
 
             </div>
 
-            <!-- Quick Actions -->
+            <div class="ai-box success">
+
+                <h4>Low Risk</h4>
+
+                <p>AI predicts stable neonatal condition.</p>
+
+            </div>
+
+            <div class="ai-box warning">
+
+                <h4>Temperature Warning</h4>
+
+                <p>Incubator 02 temperature slightly elevated.</p>
+
+            </div>
+
+            <div class="ai-box danger">
+
+                <h4>Critical Alert</h4>
+
+                <p>Heart rate exceeded safe threshold.</p>
+
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="dashboard-card">
+
+            <div class="card-header">
+
+                <h3>Quick Actions</h3>
+
+            </div>
 
             <div class="quick-actions">
 
-                <div class="section-title">
+                <button>
 
-                    <h3>Quick Actions</h3>
-
-                </div>
-
-                <button class="action-btn blue">
-
-                    <i class="fa-solid fa-plus"></i>
+                    <i class="fa-solid fa-user-plus"></i>
 
                     Add Patient
 
                 </button>
 
-                <button class="action-btn green">
+                <button>
 
-                    <i class="fa-solid fa-file-pdf"></i>
+                    <i class="fa-solid fa-bed-pulse"></i>
 
-                    Generate Report
+                    Incubators
 
                 </button>
 
-                <button class="action-btn orange">
+                <button>
 
                     <i class="fa-solid fa-brain"></i>
 
                     AI Analysis
+
+                </button>
+
+                <button>
+
+                    <i class="fa-solid fa-file-lines"></i>
+
+                    Reports
 
                 </button>
 
