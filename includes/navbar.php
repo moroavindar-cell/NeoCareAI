@@ -1,24 +1,20 @@
 <div class="topbar">
 
-    <!-- ================= LEFT ================= -->
-
     <div class="topbar-left">
 
         <div class="page-title">
 
             <h1>Dashboard</h1>
 
-            <p>Real-time monitoring of neonatal incubators and AI predictions</p>
+            <p>
+                Real-time monitoring of neonatal incubators and AI predictions.
+            </p>
 
         </div>
 
     </div>
 
-    <!-- ================= RIGHT ================= -->
-
     <div class="topbar-right">
-
-        <!-- Search -->
 
         <div class="search-box">
 
@@ -37,14 +33,12 @@
 
         </div>
 
-        <!-- Notifications -->
-
-        <button class="icon-btn" id="notificationBtn">
+        <button class="icon-btn">
 
             <i class="fa-regular fa-bell"></i>
 
             <span
-                class="notification-badge"
+                class="notification-badge show"
                 id="notificationBadge">
 
                 2
@@ -53,15 +47,11 @@
 
         </button>
 
-        <!-- Messages -->
-
         <button class="icon-btn">
 
             <i class="fa-regular fa-envelope"></i>
 
         </button>
-
-        <!-- Theme -->
 
         <button class="icon-btn" id="themeButton">
 
@@ -69,45 +59,26 @@
 
         </button>
 
-        <!-- Date -->
-
         <div class="date-box">
 
-            <strong id="currentDate">
+            <strong id="currentDate"></strong>
 
-                06 Aug 2026
-
-            </strong>
-
-            <small id="currentTime">
-
-                19:35
-
-            </small>
+            <small id="currentTime"></small>
 
         </div>
-
-        <!-- Profile -->
 
         <div class="profile">
 
             <img
                 src="assets/images/doctor.jpg"
-                alt="Doctor">
+                alt="Doctor"
+                onerror="this.src='https://ui-avatars.com/api/?name=Admin';">
 
             <div class="profile-info">
 
-                <h4>
+                <h4>Dr. Admin</h4>
 
-                    Dr. Admin
-
-                </h4>
-
-                <span>
-
-                    Neonatal Specialist
-
-                </span>
+                <span>Neonatal Specialist</span>
 
             </div>
 

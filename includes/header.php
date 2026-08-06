@@ -23,10 +23,23 @@
 
     <!-- CSS -->
 
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/dashboard.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
+    <!-- CSS -->
 
-</head>
+    <link rel="stylesheet" href="assets/css/variables.css">
+
+    <link rel="stylesheet" href="assets/css/sidebar.css">
+
+    <link rel="stylesheet" href="assets/css/navbar.css">
+
+    <link rel="stylesheet" href="assets/css/cards.css">
+
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+
+    <link rel="stylesheet" href="assets/css/tables.css">
+
+    <link rel="stylesheet" href="assets/css/buttons.css">
+
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    </head>
 
 <body>

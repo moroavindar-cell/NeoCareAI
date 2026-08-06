@@ -1,0 +1,389 @@
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.topbar{
+
+    height:88px;
+
+    background:#FFFFFF;
+
+    border-radius:20px;
+
+    padding:0 28px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:var(--shadow);
+
+    margin-bottom:25px;
+
+}
+
+/* ==========================================
+LEFT
+========================================== */
+
+.topbar-left{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.page-title h1{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:var(--text);
+
+    line-height:1;
+
+}
+
+.page-title p{
+
+    margin-top:8px;
+
+    color:var(--text-light);
+
+    font-size:14px;
+
+}
+
+/* ==========================================
+RIGHT
+========================================== */
+
+.topbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+}
+
+/* ==========================================
+SEARCH
+========================================== */
+
+.search-box{
+
+    width:380px;
+
+    height:52px;
+
+    background:#F8FAFC;
+
+    border:1px solid var(--border);
+
+    border-radius:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:0 18px;
+
+    transition:.3s;
+
+}
+
+.search-box:focus-within{
+
+    border-color:var(--primary);
+
+    box-shadow:
+
+        0 0 0 4px
+
+        rgba(37,99,235,.10);
+
+}
+
+.search-box i{
+
+    color:#94A3B8;
+
+    font-size:18px;
+
+}
+
+.search-box input{
+
+    flex:1;
+
+    border:none;
+
+    outline:none;
+
+    margin-left:12px;
+
+    background:transparent;
+
+    font-size:14px;
+
+    color:#334155;
+
+}
+
+.search-box input::placeholder{
+
+    color:#94A3B8;
+
+}
+
+/* ==========================================
+SHORTCUT
+========================================== */
+
+.shortcut{
+
+    background:#E2E8F0;
+
+    color:#64748B;
+
+    font-size:11px;
+
+    padding:5px 8px;
+
+    border-radius:8px;
+
+}
+
+/* ==========================================
+ICON BUTTON
+========================================== */
+
+.icon-btn{
+
+    width:50px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:15px;
+
+    background:#F8FAFC;
+
+    color:#475569;
+
+    cursor:pointer;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+    transition:.3s;
+
+    font-size:18px;
+
+}
+
+.icon-btn:hover{
+
+    background:var(--primary);
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+/* ==========================================
+NOTIFICATION
+========================================== */
+
+.notification-badge{
+
+    position:absolute;
+
+    top:-4px;
+
+    right:-4px;
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    background:#EF4444;
+
+    color:white;
+
+    font-size:11px;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+}
+
+.notification-badge.show{
+
+    display:flex;
+
+}
+
+/* ==========================================
+DATE
+========================================== */
+
+.date-box{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-end;
+
+}
+
+.date-box strong{
+
+    font-size:14px;
+
+    color:var(--text);
+
+}
+
+.date-box small{
+
+    color:var(--text-light);
+
+    font-size:12px;
+
+}
+
+/* ==========================================
+PROFILE
+========================================== */
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding-left:10px;
+
+}
+
+.profile img{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:3px solid var(--primary);
+
+}
+
+.profile-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.profile-info h4{
+
+    font-size:15px;
+
+    color:var(--text);
+
+    font-weight:600;
+
+}
+
+.profile-info span{
+
+    color:var(--text-light);
+
+    font-size:12px;
+
+}
+
+.profile .fa-chevron-down{
+
+    color:#94A3B8;
+
+    font-size:12px;
+
+}
+
+/* ==========================================
+RESPONSIVE NAVBAR
+========================================== */
+
+@media(max-width:1200px){
+
+    .topbar{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        height:auto;
+
+        padding:20px;
+
+        gap:20px;
+
+    }
+
+    .topbar-right{
+
+        width:100%;
+
+        flex-wrap:wrap;
+
+    }
+
+    .search-box{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .profile-info,
+
+    .date-box,
+
+    .shortcut{
+
+        display:none;
+
+    }
+
+}

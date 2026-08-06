@@ -1,118 +1,231 @@
 <?php
-// Dashboard Cards
+
+//=====================================================
+// DASHBOARD CARDS
+// NeoCare AI
+//=====================================================
+
 ?>
 
-<!-- ==========================================================
+<!-- ======================================================
 KPI CARDS
-========================================================== -->
+====================================================== -->
 
 <div class="kpi-grid">
 
-    <!-- Total Patients -->
+    <!-- Patients -->
+
     <div class="kpi-card blue">
+
         <div class="card-icon">
+
             <i class="fa-solid fa-baby"></i>
+
         </div>
+
         <div class="card-content">
+
             <span>Total Patients</span>
-            <h2 id="totalPatients">
+
+            <h2>
+
                 <?php
+
                 try{
-                    echo $conn->query("SELECT COUNT(*) FROM patients")->fetchColumn();
+
+                    echo $conn->query("
+                    SELECT COUNT(*)
+                    FROM patients
+                    ")->fetchColumn();
+
                 }catch(Exception $e){
-                    echo "0";
+
+                    echo 0;
+
                 }
+
                 ?>
+
             </h2>
+
             <small>Registered Neonates</small>
+
         </div>
+
     </div>
 
     <!-- Stable -->
+
     <div class="kpi-card green">
+
         <div class="card-icon">
+
             <i class="fa-solid fa-heart-circle-check"></i>
+
         </div>
+
         <div class="card-content">
+
             <span>Stable</span>
-            <h2 id="stablePatients">
+
+            <h2>
+
                 <?php
+
                 try{
-                    echo $conn->query("SELECT COUNT(*) FROM patients WHERE status='Stable'")->fetchColumn();
+
+                    echo $conn->query("
+                    SELECT COUNT(*)
+                    FROM patients
+                    WHERE status='Stable'
+                    ")->fetchColumn();
+
                 }catch(Exception $e){
-                    echo "0";
+
+                    echo 0;
+
                 }
+
                 ?>
+
             </h2>
+
             <small>Healthy Babies</small>
+
         </div>
+
     </div>
 
     <!-- Warning -->
+
     <div class="kpi-card orange">
+
         <div class="card-icon">
+
             <i class="fa-solid fa-triangle-exclamation"></i>
+
         </div>
+
         <div class="card-content">
+
             <span>Warning</span>
-            <h2 id="warningPatients">
+
+            <h2>
+
                 <?php
+
                 try{
-                    echo $conn->query("SELECT COUNT(*) FROM patients WHERE status='Warning'")->fetchColumn();
+
+                    echo $conn->query("
+                    SELECT COUNT(*)
+                    FROM patients
+                    WHERE status='Warning'
+                    ")->fetchColumn();
+
                 }catch(Exception $e){
-                    echo "0";
+
+                    echo 0;
+
                 }
+
                 ?>
+
             </h2>
+
             <small>Need Attention</small>
+
         </div>
+
     </div>
 
     <!-- Critical -->
+
     <div class="kpi-card red">
+
         <div class="card-icon">
+
             <i class="fa-solid fa-heart-pulse"></i>
+
         </div>
+
         <div class="card-content">
+
             <span>Critical</span>
-            <h2 id="criticalPatients">
+
+            <h2>
+
                 <?php
+
                 try{
-                    echo $conn->query("SELECT COUNT(*) FROM patients WHERE status='Critical'")->fetchColumn();
+
+                    echo $conn->query("
+                    SELECT COUNT(*)
+                    FROM patients
+                    WHERE status='Critical'
+                    ")->fetchColumn();
+
                 }catch(Exception $e){
-                    echo "0";
+
+                    echo 0;
+
                 }
+
                 ?>
+
             </h2>
+
             <small>Emergency Cases</small>
+
         </div>
+
     </div>
 
     <!-- Incubators -->
+
     <div class="kpi-card purple">
+
         <div class="card-icon">
+
             <i class="fa-solid fa-bed-pulse"></i>
+
         </div>
+
         <div class="card-content">
+
             <span>Incubators</span>
-            <h2 id="totalIncubators">
+
+            <h2>
+
                 <?php
+
                 try{
-                    echo $conn->query("SELECT COUNT(*) FROM incubators")->fetchColumn();
+
+                    echo $conn->query("
+                    SELECT COUNT(*)
+                    FROM incubators
+                    ")->fetchColumn();
+
                 }catch(Exception $e){
-                    echo "0";
+
+                    echo 0;
+
                 }
+
                 ?>
+
             </h2>
+
             <small>Connected Devices</small>
+
         </div>
+
     </div>
 
 </div>
 
-<!-- ==========================================================
+<!-- ======================================================
 FIRST ROW
-========================================================== -->
+====================================================== -->
 
 <div class="dashboard-grid">
 
@@ -147,96 +260,98 @@ FIRST ROW
     <!-- RIGHT -->
 
     <div class="right-panel">
-
         <div class="panel">
 
-            <div class="panel-header">
+    <div class="panel-header">
 
-                <h3>Live Monitor</h3>
+        <h3>Live Monitor</h3>
 
-                <span class="live-badge">
+        <span class="live-badge">
 
-                    ● LIVE
+            ● LIVE
 
-                </span>
+        </span>
 
-            </div>
+    </div>
 
-            <img
-                src="assets/images/incubator.jpg"
-                class="live-image"
-                alt="Incubator">
+    <img
+        src="assets/images/incubator.jpg"
+        class="live-image"
+        alt="Incubator">
 
-            <div class="live-cards">
+    <div class="live-cards">
 
-                <div>
+        <div>
 
-                    <span>Heart Rate</span>
+            <span>Heart Rate</span>
 
-                    <h2 id="heartRate">
+            <h2 id="heartRate">
 
-                        142
+                142
 
-                    </h2>
+            </h2>
 
-                    <small>bpm</small>
+            <small>bpm</small>
 
-                </div>
+        </div>
 
-                <div>
+        <div>
 
-                    <span>SpO₂</span>
+            <span>SpO₂</span>
 
-                    <h2 id="spo2">
+            <h2 id="spo2">
 
-                        98%
+                98%
 
-                    </h2>
+            </h2>
 
-                    <small>Normal</small>
+            <small>Normal</small>
 
-                </div>
+        </div>
 
-                <div>
+        <div>
 
-                    <span>Temperature</span>
+            <span>Temperature</span>
 
-                    <h2 id="temperature">
+            <h2 id="temperature">
 
-                        36.8°C
+                36.8°C
 
-                    </h2>
+            </h2>
 
-                    <small>Optimal</small>
+            <small>Optimal</small>
 
-                </div>
+        </div>
 
-                <div>
+        <div>
 
-                    <span>Humidity</span>
+            <span>Humidity</span>
 
-                    <h2 id="humidity">
+            <h2 id="humidity">
 
-                        58%</h2>
+                58%
 
-                    <small>Optimal</small>
+            </h2>
 
-                </div>
-
-            </div>
+            <small>Optimal</small>
 
         </div>
 
     </div>
 
 </div>
-<!-- ==========================================================
+
+</div>
+
+</div>
+
+<!-- ======================================================
 SECOND ROW
-========================================================== -->
+====================================================== -->
 
 <div class="dashboard-grid second-grid">
 
-    <!-- ================= RECENT PATIENTS ================= -->
+    <!-- LEFT COLUMN -->
 
     <div class="left-panel">
 
@@ -268,7 +383,7 @@ SECOND ROW
 
                         <th>SpO₂</th>
 
-                        <th>AI Risk</th>
+                        <th>Risk</th>
 
                         <th>Status</th>
 
@@ -280,260 +395,284 @@ SECOND ROW
 
                 <tbody>
 
-                <?php
+<?php
 
-                try{
+try{
 
-                    $stmt=$conn->query("
-                    SELECT
-                        p.id,
-                        p.first_name,
-                        p.last_name,
-                        p.status,
-                        i.incubator_name
-                    FROM patients p
-                    LEFT JOIN incubators i
-                    ON p.incubator_id=i.id
-                    ORDER BY p.id DESC
-                    LIMIT 5
-                    ");
+$stmt=$conn->query("
 
-                    while($row=$stmt->fetch(PDO::FETCH_ASSOC)):
+SELECT
 
-                    $risk=rand(5,35);
+p.id,
 
-                ?>
+p.first_name,
 
-                <tr>
+p.last_name,
 
-                    <td>
+p.status,
 
-                        <div class="patient">
+i.incubator_name
 
-                            <div class="avatar">
+FROM patients p
 
-                                <?= strtoupper(substr($row["first_name"],0,1)); ?>
+LEFT JOIN incubators i
 
-                            </div>
+ON p.incubator_id=i.id
 
-                            <div>
+ORDER BY p.id DESC
 
-                                <strong>
+LIMIT 5
 
-                                    <?= htmlspecialchars($row["first_name"]." ".$row["last_name"]); ?>
+");
 
-                                </strong>
+while($row=$stmt->fetch(PDO::FETCH_ASSOC)):
 
-                                <small>
+$risk=rand(5,30);
 
-                                    #NC<?= sprintf("%03d",$row["id"]); ?>
+?>
 
-                                </small>
+<tr>
 
-                            </div>
+<td>
 
-                        </div>
+<div class="patient">
 
-                    </td>
+<div class="avatar">
 
-                    <td>
+<?= strtoupper(substr($row["first_name"],0,1)); ?>
 
-                        <?= htmlspecialchars($row["incubator_name"]); ?>
+</div>
 
-                    </td>
+<div>
 
-                    <td>
+<strong>
 
-                        <?= rand(135,150); ?> bpm
+<?= htmlspecialchars($row["first_name"]." ".$row["last_name"]); ?>
 
-                    </td>
+</strong>
 
-                    <td>
+<small>
 
-                        <?= rand(95,99); ?>%
+#NC<?= sprintf("%03d",$row["id"]); ?>
 
-                    </td>
+</small>
 
-                    <td>
+</div>
 
-                        <div class="risk-circle">
+</div>
 
-                            <?= $risk ?>%
+</td>
 
-                        </div>
+<td>
 
-                    </td>
+<?= htmlspecialchars($row["incubator_name"]); ?>
 
-                    <td>
+</td>
 
-                        <span class="status <?= strtolower($row["status"]); ?>">
+<td>
 
-                            <?= htmlspecialchars($row["status"]); ?>
+<?= rand(135,150); ?> bpm
 
-                        </span>
+</td>
 
-                    </td>
+<td>
 
-                    <td>
+<?= rand(95,99); ?>%
 
-                        <button class="action-btn">
+</td>
 
-                            <i class="fa-solid fa-eye"></i>
+<td>
 
-                        </button>
+<div class="risk-circle">
 
-                    </td>
+<?= $risk ?>%
 
-                </tr>
+</div>
 
-                <?php
+</td>
 
-                    endwhile;
+<td>
 
-                }catch(Exception $e){
+<span class="status <?= strtolower($row["status"]); ?>">
 
-                    echo "<tr><td colspan='7'>No patients found.</td></tr>";
+<?= htmlspecialchars($row["status"]); ?>
 
-                }
+</span>
 
-                ?>
+</td>
 
-                </tbody>
+<td>
 
-            </table>
+<button class="action-btn">
+
+<i class="fa-solid fa-eye"></i>
+
+</button>
+
+</td>
+
+</tr>
+
+<?php
+
+endwhile;
+
+}catch(Exception $e){
+
+?>
+
+<tr>
+
+<td colspan="7">
+
+No Patients Found
+
+</td>
+
+</tr>
+
+<?php } ?>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<!-- RIGHT COLUMN -->
+
+<div class="right-panel">
+    <!-- ======================================================
+AI ANALYSIS
+====================================================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>AI Analysis</h3>
+
+    </div>
+
+    <div class="ai-card success">
+
+        <i class="fa-solid fa-circle-check"></i>
+
+        <div>
+
+            <h4>Stable Prediction</h4>
+
+            <p>
+
+                AI detected stable vital signs and normal incubator conditions.
+
+            </p>
 
         </div>
 
     </div>
 
-    <!-- ================= RIGHT COLUMN ================= -->
+    <div class="ai-card warning">
 
-    <div class="right-panel">
+        <i class="fa-solid fa-temperature-three-quarters"></i>
 
-        <!-- AI ANALYSIS -->
+        <div>
 
-        <div class="panel">
+            <h4>Temperature Warning</h4>
 
-            <div class="panel-header">
+            <p>
 
-                <h3>AI Analysis</h3>
+                Incubator 02 temperature is approaching the warning threshold.
 
-            </div>
-
-            <div class="ai-card success">
-
-                <i class="fa-solid fa-circle-check"></i>
-
-                <div>
-
-                    <h4>Stable Prediction</h4>
-
-                    <p>
-
-                        AI confirms stable vital signs.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="ai-card warning">
-
-                <i class="fa-solid fa-temperature-three-quarters"></i>
-
-                <div>
-
-                    <h4>Temperature Alert</h4>
-
-                    <p>
-
-                        Incubator 02 temperature increased.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <div class="ai-card danger">
-
-                <i class="fa-solid fa-heart-circle-exclamation"></i>
-
-                <div>
-
-                    <h4>Critical Prediction</h4>
-
-                    <p>
-
-                        Immediate medical intervention recommended.
-
-                    </p>
-
-                </div>
-
-            </div>
+            </p>
 
         </div>
 
-        <!-- QUICK ACTIONS -->
+    </div>
 
-        <div class="panel">
+    <div class="ai-card danger">
 
-            <div class="panel-header">
+        <i class="fa-solid fa-heart-circle-exclamation"></i>
 
-                <h3>Quick Actions</h3>
+        <div>
 
-            </div>
+            <h4>Critical Risk</h4>
 
-            <div class="quick-actions">
+            <p>
 
-                <button>
+                Baby NC002 requires immediate medical attention.
 
-                    <i class="fa-solid fa-user-plus"></i>
-
-                    <span>Add Patient</span>
-
-                </button>
-
-                <button>
-
-                    <i class="fa-solid fa-bed-pulse"></i>
-
-                    <span>Incubators</span>
-
-                </button>
-
-                <button>
-
-                    <i class="fa-solid fa-brain"></i>
-
-                    <span>AI Analysis</span>
-
-                </button>
-
-                <button>
-
-                    <i class="fa-solid fa-file-arrow-down"></i>
-
-                    <span>Export Report</span>
-
-                </button>
-
-            </div>
+            </p>
 
         </div>
 
     </div>
 
 </div>
-<!-- ==========================================================
+
+<!-- ======================================================
+QUICK ACTIONS
+====================================================== -->
+
+<div class="panel">
+
+    <div class="panel-header">
+
+        <h3>Quick Actions</h3>
+
+    </div>
+
+    <div class="quick-actions">
+
+        <button onclick="location.href='index.php?page=patients'">
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            <span>Add Patient</span>
+
+        </button>
+
+        <button onclick="location.href='index.php?page=incubators'">
+
+            <i class="fa-solid fa-bed-pulse"></i>
+
+            <span>Incubators</span>
+
+        </button>
+
+        <button onclick="location.href='index.php?page=ai'">
+
+            <i class="fa-solid fa-brain"></i>
+
+            <span>AI Analysis</span>
+
+        </button>
+
+        <button onclick="location.href='index.php?page=reports'">
+
+            <i class="fa-solid fa-file-arrow-down"></i>
+
+            <span>Reports</span>
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
 THIRD ROW
-========================================================== -->
+====================================================== -->
 
 <div class="dashboard-grid third-grid">
 
-    <!-- ================= SYSTEM STATUS ================= -->
+    <!-- LEFT -->
 
     <div class="left-panel">
 
@@ -559,11 +698,7 @@ THIRD ROW
 
                     <h4>ESP32</h4>
 
-                    <p id="espStatus">
-
-                        Connected
-
-                    </p>
+                    <p>Connected</p>
 
                 </div>
 
@@ -573,11 +708,7 @@ THIRD ROW
 
                     <h4>WiFi</h4>
 
-                    <p id="wifiStatus">
-
-                        Connected
-
-                    </p>
+                    <p>Connected</p>
 
                 </div>
 
@@ -587,11 +718,7 @@ THIRD ROW
 
                     <h4>Database</h4>
 
-                    <p id="databaseStatus">
-
-                        Online
-
-                    </p>
+                    <p>Online</p>
 
                 </div>
 
@@ -601,11 +728,7 @@ THIRD ROW
 
                     <h4>AI Engine</h4>
 
-                    <p id="aiStatus">
-
-                        Running
-
-                    </p>
+                    <p>Running</p>
 
                 </div>
 
@@ -615,85 +738,106 @@ THIRD ROW
 
     </div>
 
-    <!-- ================= ALERTS ================= -->
+    <!-- RIGHT -->
 
     <div class="right-panel">
+        <!-- ======================================================
+RECENT ALERTS
+====================================================== -->
 
-        <div class="panel">
+<div class="panel">
 
-            <div class="panel-header">
+    <div class="panel-header">
 
-                <h3>Recent Alerts</h3>
+        <h3>Recent Alerts</h3>
+
+    </div>
+
+    <div class="alert-list">
+
+        <div class="alert-item success">
+
+            <i class="fa-solid fa-circle-check"></i>
+
+            <div>
+
+                <strong>
+
+                    System Ready
+
+                </strong>
+
+                <small>
+
+                    All incubators are connected successfully.
+
+                </small>
 
             </div>
 
-            <div class="alert-list">
+        </div>
 
-                <div class="alert-item success">
+        <div class="alert-item warning">
 
-                    <i class="fa-solid fa-circle-check"></i>
+            <i class="fa-solid fa-temperature-three-quarters"></i>
 
-                    <div>
+            <div>
 
-                        <strong>
+                <strong>
 
-                            System Ready
+                    Temperature Warning
 
-                        </strong>
+                </strong>
 
-                        <small>
+                <small>
 
-                            All incubators connected successfully.
+                    Incubator 02 exceeded the configured temperature threshold.
 
-                        </small>
+                </small>
 
-                    </div>
+            </div>
 
-                </div>
+        </div>
 
-                <div class="alert-item warning">
+        <div class="alert-item danger">
 
-                    <i class="fa-solid fa-temperature-three-quarters"></i>
+            <i class="fa-solid fa-heart-circle-exclamation"></i>
 
-                    <div>
+            <div>
 
-                        <strong>
+                <strong>
 
-                            Temperature Alert
+                    Critical Patient
 
-                        </strong>
+                </strong>
 
-                        <small>
+                <small>
 
-                            Incubator 02 temperature exceeded the threshold.
+                    Baby NC002 requires immediate medical attention.
 
-                        </small>
+                </small>
 
-                    </div>
+            </div>
 
-                </div>
+        </div>
 
-                <div class="alert-item danger">
+        <div class="alert-item success">
 
-                    <i class="fa-solid fa-heart-circle-exclamation"></i>
+            <i class="fa-solid fa-wifi"></i>
 
-                    <div>
+            <div>
 
-                        <strong>
+                <strong>
 
-                            Heart Rate Alert
+                    ESP32 Connected
 
-                        </strong>
+                </strong>
 
-                        <small>
+                <small>
 
-                            Baby #NC002 requires immediate attention.
+                    Sensor data synchronization completed successfully.
 
-                        </small>
-
-                    </div>
-
-                </div>
+                </small>
 
             </div>
 
@@ -702,3 +846,11 @@ THIRD ROW
     </div>
 
 </div>
+
+</div>
+
+</div>
+
+<!-- ======================================================
+END OF DASHBOARD
+====================================================== -->

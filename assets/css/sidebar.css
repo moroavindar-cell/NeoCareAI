@@ -1,17 +1,18 @@
-/* ===============================
-   NeoCare AI - Sidebar
-=================================*/
+/* ==========================================
+   SIDEBAR
+========================================== */
 
 .sidebar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
 
     width:270px;
     height:100vh;
 
-    position:fixed;
-    left:0;
-    top:0;
-
-    background:var(--sidebar-bg);
+    background:var(--sidebar);
 
     color:#fff;
 
@@ -20,31 +21,66 @@
 
     padding:25px;
 
-    box-sizing:border-box;
-
-    box-shadow:8px 0 25px rgba(0,0,0,.15);
+    overflow-y:auto;
 
     z-index:1000;
 
 }
 
+/* ==========================================
+LOGO
+========================================== */
+
 .logo{
 
-    margin-bottom:40px;
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:45px;
 
 }
 
-.logo h2{
+.logo-icon{
 
-    font-size:28px;
+    width:62px;
+    height:62px;
 
-    font-weight:700;
+    border-radius:18px;
+
+    background:linear-gradient(
+        135deg,
+        #2563EB,
+        #3B82F6
+    );
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
 
     color:white;
 
+    font-size:28px;
+
+    flex-shrink:0;
+
 }
 
-.logo p{
+.logo-text h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    line-height:1;
+
+}
+
+.logo-text p{
 
     margin-top:8px;
 
@@ -54,27 +90,43 @@
 
 }
 
+/* ==========================================
+SECTION TITLE
+========================================== */
+
+.menu-title{
+
+    display:block;
+
+    margin:
+
+        25px
+        0
+        12px;
+
+    color:#64748B;
+
+    text-transform:uppercase;
+
+    font-size:11px;
+
+    letter-spacing:1px;
+
+}
+
+/* ==========================================
+MENU
+========================================== */
+
 .menu{
 
     list-style:none;
-
-    padding:0;
-
-    margin:0;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:10px;
 
 }
 
 .menu li{
 
-    border-radius:14px;
-
-    transition:.3s;
+    margin-bottom:8px;
 
 }
 
@@ -84,13 +136,17 @@
 
     align-items:center;
 
-    gap:16px;
+    gap:15px;
 
-    padding:14px 18px;
+    height:56px;
 
-    text-decoration:none;
+    padding:0 18px;
+
+    border-radius:16px;
 
     color:#CBD5E1;
+
+    transition:var(--transition);
 
     font-size:15px;
 
@@ -98,44 +154,167 @@
 
 }
 
-.menu li i{
+.menu li a:hover{
 
-    width:22px;
+    background:#1E293B;
 
-    font-size:18px;
-
-}
-
-.menu li:hover{
-
-    background:var(--sidebar-hover);
-
-}
-
-.menu li.active{
-
-    background:var(--primary);
+    color:white;
 
 }
 
 .menu li.active a{
 
-    color:white;
-
-}
-
-.menu li:hover a{
+    background:var(--primary);
 
     color:white;
 
 }
 
-.menu li{
+.menu li i{
 
-    cursor:pointer;
+    width:22px;
+
+    text-align:center;
+
+    font-size:18px;
+
 }
 
-.menu li.logout{
+/* ==========================================
+BADGES
+========================================== */
+
+.menu-badge{
+
+    margin-left:auto;
+
+    background:#2563EB;
+
+    color:white;
+
+    border-radius:30px;
+
+    padding:
+
+        4px
+        10px;
+
+    font-size:11px;
+
+    font-weight:600;
+
+}
+
+.alert-count{
+
+    margin-left:auto;
+
+    width:22px;
+    height:22px;
+
+    border-radius:50%;
+
+    background:#EF4444;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-size:11px;
+
+}
+
+/* ==========================================
+SYSTEM BOX
+========================================== */
+
+.system-box{
 
     margin-top:auto;
+
+    background:linear-gradient(
+
+        135deg,
+
+        #2563EB,
+
+        #1D4ED8
+
+    );
+
+    border-radius:20px;
+
+    padding:20px;
+
+}
+
+.system-box h4{
+
+    margin-bottom:10px;
+
+    font-size:18px;
+
+}
+
+.system-box p{
+
+    color:#E2E8F0;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+/* ==========================================
+ONLINE
+========================================== */
+
+.online{
+
+    margin-top:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:14px;
+
+}
+
+.online span{
+
+    width:10px;
+    height:10px;
+
+    border-radius:50%;
+
+    background:#22C55E;
+
+    box-shadow:
+
+        0 0 10px
+
+        #22C55E;
+
+}
+
+/* ==========================================
+MAIN CONTENT
+========================================== */
+
+.main-content{
+
+    margin-left:270px;
+
+    min-height:100vh;
+
+    padding:25px;
+
 }
