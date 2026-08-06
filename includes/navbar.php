@@ -1,22 +1,20 @@
 <div class="topbar">
 
-    <!-- Left Side -->
+    <!-- ================= LEFT ================= -->
 
     <div class="topbar-left">
 
-        <div class="page-info">
+        <div class="page-title">
 
             <h1>Dashboard</h1>
 
-            <p>
-                Real-time overview of neonatal incubators and AI monitoring.
-            </p>
+            <p>Real-time monitoring of neonatal incubators and AI predictions</p>
 
         </div>
 
     </div>
 
-    <!-- Right Side -->
+    <!-- ================= RIGHT ================= -->
 
     <div class="topbar-right">
 
@@ -31,35 +29,65 @@
                 id="searchInput"
                 placeholder="Search patients, incubators...">
 
+            <span class="shortcut">
+
+                Ctrl + K
+
+            </span>
+
         </div>
 
-        <!-- Notification -->
+        <!-- Notifications -->
 
-        <button class="icon-btn" id="notificationButton">
+        <button class="icon-btn" id="notificationBtn">
 
             <i class="fa-regular fa-bell"></i>
 
-            <!-- يظهر فقط عند وجود إشعار -->
-
             <span
-                id="notificationBadge"
-                class="notification-badge">
+                class="notification-badge"
+                id="notificationBadge">
 
-                3
+                2
 
             </span>
 
         </button>
 
-        <!-- Settings -->
+        <!-- Messages -->
 
         <button class="icon-btn">
 
-            <i class="fa-solid fa-gear"></i>
+            <i class="fa-regular fa-envelope"></i>
 
         </button>
 
-        <!-- User -->
+        <!-- Theme -->
+
+        <button class="icon-btn" id="themeButton">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </button>
+
+        <!-- Date -->
+
+        <div class="date-box">
+
+            <strong id="currentDate">
+
+                06 Aug 2026
+
+            </strong>
+
+            <small id="currentTime">
+
+                19:35
+
+            </small>
+
+        </div>
+
+        <!-- Profile -->
 
         <div class="profile">
 
@@ -67,42 +95,26 @@
                 src="assets/images/doctor.jpg"
                 alt="Doctor">
 
-            <div>
+            <div class="profile-info">
 
-                <h4>Dr. Admin</h4>
+                <h4>
 
-                <small>Neonatal Specialist</small>
+                    Dr. Admin
+
+                </h4>
+
+                <span>
+
+                    Neonatal Specialist
+
+                </span>
 
             </div>
+
+            <i class="fa-solid fa-chevron-down"></i>
 
         </div>
 
     </div>
 
 </div>
-
-<script>
-
-document.addEventListener("DOMContentLoaded",()=>{
-
-    const badge=document.getElementById("notificationBadge");
-
-    // إذا لم توجد إشعارات لا نظهر الرقم
-
-    let unread=0;
-
-    if(unread>0){
-
-        badge.classList.add("show");
-
-        badge.innerHTML=unread;
-
-    }else{
-
-        badge.classList.remove("show");
-
-    }
-
-});
-
-</script>

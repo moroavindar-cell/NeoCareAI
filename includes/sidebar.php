@@ -2,14 +2,16 @@
 $current = $_GET['page'] ?? 'dashboard';
 ?>
 
-<div class="sidebar">
+<aside class="sidebar">
 
-    <!-- Logo -->
+    <!-- ================= LOGO ================= -->
 
     <div class="logo">
 
         <div class="logo-icon">
+
             <i class="fa-solid fa-heart-pulse"></i>
+
         </div>
 
         <div class="logo-text">
@@ -22,56 +24,71 @@ $current = $_GET['page'] ?? 'dashboard';
 
     </div>
 
-    <!-- Main Menu -->
+    <!-- ================= MENU ================= -->
 
-    <div class="menu-title">
-
-        MAIN MENU
-
-    </div>
+    <span class="menu-title">Main Menu</span>
 
     <ul class="menu">
 
-        <li class="<?= $current=='dashboard'?'active':'';?>">
+        <li class="<?= $current=="dashboard" ? "active":"" ?>">
+
             <a href="index.php?page=dashboard">
-                <i class="fa-solid fa-chart-line"></i>
+
+                <i class="fa-solid fa-house"></i>
+
                 <span>Dashboard</span>
+
             </a>
+
         </li>
 
-        <li class="<?= $current=='patients'?'active':'';?>">
+        <li class="<?= $current=="patients" ? "active":"" ?>">
+
             <a href="index.php?page=patients">
+
                 <i class="fa-solid fa-baby"></i>
+
                 <span>Patients</span>
+
             </a>
+
         </li>
 
-        <li class="<?= $current=='monitoring'?'active':'';?>">
+        <li class="<?= $current=="monitoring" ? "active":"" ?>">
+
             <a href="index.php?page=monitoring">
+
                 <i class="fa-solid fa-heart-pulse"></i>
+
                 <span>Monitoring</span>
+
             </a>
+
         </li>
 
-        <li class="<?= $current=='incubators'?'active':'';?>">
+        <li class="<?= $current=="incubators" ? "active":"" ?>">
+
             <a href="index.php?page=incubators">
+
                 <i class="fa-solid fa-bed-pulse"></i>
+
                 <span>Incubators</span>
+
             </a>
+
         </li>
 
     </ul>
 
-    <div class="menu-title">
+    <!-- ================= AI ================= -->
 
-        MANAGEMENT
-
-    </div>
+    <span class="menu-title">AI & Reports</span>
 
     <ul class="menu">
 
-        <li class="<?= $current=='ai'?'active':'';?>">
-            <a href="index.php?page=ai">
+        <li class="<?= $current=="analysis" ? "active":"" ?>">
+
+            <a href="index.php?page=analysis">
 
                 <i class="fa-solid fa-brain"></i>
 
@@ -84,9 +101,10 @@ $current = $_GET['page'] ?? 'dashboard';
                 </span>
 
             </a>
+
         </li>
 
-        <li class="<?= $current=='alerts'?'active':'';?>">
+        <li class="<?= $current=="alerts" ? "active":"" ?>">
 
             <a href="index.php?page=alerts">
 
@@ -104,11 +122,11 @@ $current = $_GET['page'] ?? 'dashboard';
 
         </li>
 
-        <li class="<?= $current=='reports'?'active':'';?>">
+        <li class="<?= $current=="reports" ? "active":"" ?>">
 
             <a href="index.php?page=reports">
 
-                <i class="fa-solid fa-file-lines"></i>
+                <i class="fa-solid fa-chart-column"></i>
 
                 <span>Reports</span>
 
@@ -116,7 +134,7 @@ $current = $_GET['page'] ?? 'dashboard';
 
         </li>
 
-        <li class="<?= $current=='history'?'active':'';?>">
+        <li class="<?= $current=="history" ? "active":"" ?>">
 
             <a href="index.php?page=history">
 
@@ -128,19 +146,15 @@ $current = $_GET['page'] ?? 'dashboard';
 
         </li>
 
-        <li class="<?= $current=='settings'?'active':'';?>">
+    </ul>
 
-            <a href="index.php?page=settings">
+    <!-- ================= SETTINGS ================= -->
 
-                <i class="fa-solid fa-gear"></i>
+    <span class="menu-title">System</span>
 
-                <span>Settings</span>
+    <ul class="menu">
 
-            </a>
-
-        </li>
-
-        <li class="<?= $current=='users'?'active':'';?>">
+        <li class="<?= $current=="users" ? "active":"" ?>">
 
             <a href="index.php?page=users">
 
@@ -152,26 +166,56 @@ $current = $_GET['page'] ?? 'dashboard';
 
         </li>
 
+        <li class="<?= $current=="settings" ? "active":"" ?>">
+
+            <a href="index.php?page=settings">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>Settings</span>
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="logout.php">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </li>
+
     </ul>
 
-    <div class="sidebar-footer">
+    <!-- ================= SYSTEM ================= -->
 
-        <div class="system-box">
+    <div class="system-box">
 
-            <h4>AI Powered</h4>
+        <h4>
 
-            <p>NeoCare Platform</p>
+            AI Monitoring
 
-            <div class="online">
+        </h4>
 
-                <span></span>
+        <p>
 
-                System Online
+            Connected with ESP32 sensors, AI prediction engine and real-time neonatal monitoring.
 
-            </div>
+        </p>
+
+        <div class="online">
+
+            <span></span>
+
+            System Online
 
         </div>
 
     </div>
 
-</div>
+</aside>
