@@ -1,382 +1,149 @@
-<?php
-$current = $_GET['page'] ?? 'dashboard';
-?>
+<!-- ==========================================
+     NeoCare AI Sidebar
+========================================== -->
 
 <aside class="sidebar">
 
-    <!-- ==========================================
-         LOGO
-    =========================================== -->
+    <!-- ================= Logo ================= -->
 
-    <div class="logo">
+    <div>
 
-        <div class="logo-icon">
-            <i class="fa-solid fa-heart-pulse"></i>
+        <div class="sidebar-logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h2>NeoCare AI</h2>
+                <span>Smart Incubator System</span>
+            </div>
+
         </div>
 
-        <div class="logo-text">
-            <h2>NeoCare AI</h2>
-            <p>Smart Incubator System</p>
-        </div>
+        <!-- ================= Menu ================= -->
+
+        <nav class="sidebar-menu">
+
+            <ul>
+
+                <li class="active">
+                    <a href="../pages/dashboard.php">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/patients.php">
+                        <i class="fa-solid fa-baby"></i>
+                        <span>Patients</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/monitoring.php">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <span>Monitoring</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/incubators.php">
+                        <i class="fa-solid fa-bed-pulse"></i>
+                        <span>Incubators</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-brain"></i>
+                        <span>AI Analysis</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/reports.php">
+                        <i class="fa-solid fa-chart-column"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/history.php">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/users.php">
+                        <i class="fa-solid fa-user-group"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="../pages/settings.php">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
 
     </div>
 
-    <!-- ==========================================
-         MAIN MENU
-    =========================================== -->
+    <!-- ================= Bottom Section ================= -->
 
-    <span class="menu-title">Main Menu</span>
+    <div>
 
-    <ul class="menu">
+        <div class="sidebar-divider"></div>
 
-        <li class="<?= $current == 'dashboard' ? 'active' : '' ?>">
-            <a href="index.php?page=dashboard">
-                <i class="fa-solid fa-house"></i>
-                <span>Dashboard</span>
-            </a>
-        </li>
+        <!-- AI Card -->
 
-        <li class="<?= $current == 'patients' ? 'active' : '' ?>">
-            <a href="index.php?page=patients">
-                <i class="fa-solid fa-baby"></i>
-                <span>Patients</span>
-            </a>
-        </li>
+        <div class="sidebar-card">
 
-        <li class="<?= $current == 'monitoring' ? 'active' : '' ?>">
-            <a href="index.php?page=monitoring">
-                <i class="fa-solid fa-heart-pulse"></i>
-                <span>Monitoring</span>
-            </a>
-        </li>
+            <i class="fa-solid fa-robot"></i>
 
-        <li class="<?= $current == 'incubators' ? 'active' : '' ?>">
-            <a href="index.php?page=incubators">
-                <i class="fa-solid fa-bed-pulse"></i>
-                <span>Incubators</span>
-            </a>
-        </li>
+            <h3>NeoCare AI</h3>
 
-    </ul>
+            <p>
+                AI continuously monitors the incubator,
+                predicts neonatal risks and assists medical staff.
+            </p>
 
-    <!-- ==========================================
-         AI & REPORTS
-    =========================================== -->
+            <button>
+                AI Status
+            </button>
 
-    <span class="menu-title">AI & Reports</span>
+        </div>
 
-    <ul class="menu">
+        <!-- Footer -->
 
-        <li class="<?= $current == 'ai' ? 'active' : '' ?>">
-            <a href="index.php?page=ai">
+        <div class="sidebar-footer">
 
-                <i class="fa-solid fa-brain"></i>
+            <div class="status">
+                System Online
+            </div>
 
-                <span>AI Analysis</span>
+            <small>v1.0</small>
 
-                <span class="menu-badge">
+        </div>
 
-                    AI
+        <!-- Logout -->
 
-                </span>
+        <div style="margin-top:20px;">
 
-            </a>
-        </li>
-
-        <li class="<?= $current == 'alerts' ? 'active' : '' ?>">
-            <a href="index.php?page=alerts">
-
-                <i class="fa-solid fa-bell"></i>
-
-                <span>Alerts</span>
-
-                <span class="alert-count">
-
-                    2
-
-                </span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'reports' ? 'active' : '' ?>">
-            <a href="index.php?page=reports">
-
-                <i class="fa-solid fa-file-chart-column"></i>
-
-                <span>Reports</span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'history' ? 'active' : '' ?>">
-            <a href="index.php?page=history">
-
-                <i class="fa-solid fa-clock-rotate-left"></i>
-
-                <span>History</span>
-
-            </a>
-        </li>
-
-    </ul>
-
-    <!-- ==========================================
-         SYSTEM
-    =========================================== -->
-
-    <span class="menu-title">System</span>
-
-    <ul class="menu">
-
-        <li class="<?= $current == 'users' ? 'active' : '' ?>">
-            <a href="index.php?page=users">
-
-                <i class="fa-solid fa-users"></i>
-
-                <span>Users</span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'settings' ? 'active' : '' ?>">
-            <a href="index.php?page=settings">
-
-                <i class="fa-solid fa-gear"></i>
-
-                <span>Settings</span>
-
-            </a>
-        </li>
-
-        <li>
-            <a href="logout.php">
+            <a href="../index.php" class="btn btn-outline" style="width:100%; justify-content:center;">
 
                 <i class="fa-solid fa-right-from-bracket"></i>
 
-                <span>Logout</span>
+                Logout
 
             </a>
-        </li>
-
-    </ul>
-
-    <!-- ==========================================
-         SYSTEM STATUS
-    =========================================== -->
-
-    <div class="system-box">
-
-        <h4>
-
-            AI Monitoring
-
-        </h4>
-
-        <p>
-
-            Real-time neonatal monitoring powered by
-            ESP32 sensors, AI prediction and smart alerts.
-
-        </p>
-
-        <div class="online">
-
-            <span></span>
-
-            <strong>System Online</strong>
-
-        </div>
-
-    </div>
-
-</aside><?php
-$current = $_GET['page'] ?? 'dashboard';
-?>
-
-<aside class="sidebar">
-
-    <!-- ==========================================
-         LOGO
-    =========================================== -->
-
-    <div class="logo">
-
-        <div class="logo-icon">
-            <i class="fa-solid fa-heart-pulse"></i>
-        </div>
-
-        <div class="logo-text">
-            <h2>NeoCare AI</h2>
-            <p>Smart Incubator System</p>
-        </div>
-
-    </div>
-
-    <!-- ==========================================
-         MAIN MENU
-    =========================================== -->
-
-    <span class="menu-title">Main Menu</span>
-
-    <ul class="menu">
-
-        <li class="<?= $current == 'dashboard' ? 'active' : '' ?>">
-            <a href="index.php?page=dashboard">
-                <i class="fa-solid fa-house"></i>
-                <span>Dashboard</span>
-            </a>
-        </li>
-
-        <li class="<?= $current == 'patients' ? 'active' : '' ?>">
-            <a href="index.php?page=patients">
-                <i class="fa-solid fa-baby"></i>
-                <span>Patients</span>
-            </a>
-        </li>
-
-        <li class="<?= $current == 'monitoring' ? 'active' : '' ?>">
-            <a href="index.php?page=monitoring">
-                <i class="fa-solid fa-heart-pulse"></i>
-                <span>Monitoring</span>
-            </a>
-        </li>
-
-        <li class="<?= $current == 'incubators' ? 'active' : '' ?>">
-            <a href="index.php?page=incubators">
-                <i class="fa-solid fa-bed-pulse"></i>
-                <span>Incubators</span>
-            </a>
-        </li>
-
-    </ul>
-
-    <!-- ==========================================
-         AI & REPORTS
-    =========================================== -->
-
-    <span class="menu-title">AI & Reports</span>
-
-    <ul class="menu">
-
-        <li class="<?= $current == 'ai' ? 'active' : '' ?>">
-            <a href="index.php?page=ai">
-
-                <i class="fa-solid fa-brain"></i>
-
-                <span>AI Analysis</span>
-
-                <span class="menu-badge">
-
-                    AI
-
-                </span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'alerts' ? 'active' : '' ?>">
-            <a href="index.php?page=alerts">
-
-                <i class="fa-solid fa-bell"></i>
-
-                <span>Alerts</span>
-
-                <span class="alert-count">
-
-                    2
-
-                </span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'reports' ? 'active' : '' ?>">
-            <a href="index.php?page=reports">
-
-                <i class="fa-solid fa-file-chart-column"></i>
-
-                <span>Reports</span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'history' ? 'active' : '' ?>">
-            <a href="index.php?page=history">
-
-                <i class="fa-solid fa-clock-rotate-left"></i>
-
-                <span>History</span>
-
-            </a>
-        </li>
-
-    </ul>
-
-    <!-- ==========================================
-         SYSTEM
-    =========================================== -->
-
-    <span class="menu-title">System</span>
-
-    <ul class="menu">
-
-        <li class="<?= $current == 'users' ? 'active' : '' ?>">
-            <a href="index.php?page=users">
-
-                <i class="fa-solid fa-users"></i>
-
-                <span>Users</span>
-
-            </a>
-        </li>
-
-        <li class="<?= $current == 'settings' ? 'active' : '' ?>">
-            <a href="index.php?page=settings">
-
-                <i class="fa-solid fa-gear"></i>
-
-                <span>Settings</span>
-
-            </a>
-        </li>
-
-        <li>
-            <a href="logout.php">
-
-                <i class="fa-solid fa-right-from-bracket"></i>
-
-                <span>Logout</span>
-
-            </a>
-        </li>
-
-    </ul>
-
-    <!-- ==========================================
-         SYSTEM STATUS
-    =========================================== -->
-
-    <div class="system-box">
-
-        <h4>
-
-            AI Monitoring
-
-        </h4>
-
-        <p>
-
-            Real-time neonatal monitoring powered by
-            ESP32 sensors, AI prediction and smart alerts.
-
-        </p>
-
-        <div class="online">
-
-            <span></span>
-
-            <strong>System Online</strong>
 
         </div>
 

@@ -1,97 +1,128 @@
 /* ==========================================
-   NeoCare AI Variables
-========================================== */
+   NeoCare AI Design System
+   ========================================== */
 
-:root{
+:root {
 
-    /* Main Colors */
+    /* ========= Primary Colors ========= */
 
-    --primary:#2563EB;
-    --primary-dark:#1D4ED8;
+    --primary: #2563EB;
+    --primary-dark: #1E40AF;
+    --primary-light: #3B82F6;
+    --primary-extra-light: #EFF6FF;
 
-    --success:#22C55E;
-    --warning:#F59E0B;
-    --danger:#EF4444;
+    /* ========= Secondary ========= */
 
-    --sidebar:#0F172A;
+    --secondary: #0F172A;
+    --secondary-light: #1E293B;
 
-    --background:#F4F7FC;
+    /* ========= Status Colors ========= */
 
-    --card:#FFFFFF;
+    --success: #10B981;
+    --success-light: #ECFDF5;
 
-    --border:#E2E8F0;
+    --warning: #F59E0B;
+    --warning-light: #FFF7ED;
 
-    --text:#0F172A;
+    --danger: #EF4444;
+    --danger-light: #FEF2F2;
 
-    --text-light:#64748B;
+    --info: #06B6D4;
+    --info-light: #ECFEFF;
 
-    --radius:18px;
+    --purple: #8B5CF6;
+    --purple-light: #F5F3FF;
 
-    --shadow:
-        0 10px 35px rgba(15,23,42,.08);
+    /* ========= Grays ========= */
 
-    --transition:.3s;
+    --white: #FFFFFF;
 
-}
+    --gray-50: #F8FAFC;
+    --gray-100:#F1F5F9;
+    --gray-200:#E2E8F0;
+    --gray-300:#CBD5E1;
+    --gray-400:#94A3B8;
+    --gray-500:#64748B;
+    --gray-600:#475569;
+    --gray-700:#334155;
+    --gray-800:#1E293B;
+    --gray-900:#0F172A;
 
-/* ============================= */
+    /* ========= Background ========= */
 
-*{
+    --body-bg:#F5F8FD;
+    --card-bg:#FFFFFF;
+    --sidebar-bg:#081B45;
 
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+    /* ========= Borders ========= */
 
-}
+    --border:#E6ECF5;
 
-html{
+    /* ========= Radius ========= */
 
-    scroll-behavior:smooth;
+    --radius-xs:8px;
+    --radius-sm:12px;
+    --radius-md:18px;
+    --radius-lg:22px;
+    --radius-xl:28px;
+    --radius-full:999px;
 
-}
+    /* ========= Shadows ========= */
 
-body{
+    --shadow-xs:0 2px 6px rgba(15,23,42,.05);
 
-    background:var(--background);
+    --shadow-sm:
+        0 5px 15px rgba(15,23,42,.06);
 
-    font-family:'Poppins',sans-serif;
+    --shadow-md:
+        0 12px 28px rgba(15,23,42,.08);
 
-    color:var(--text);
+    --shadow-lg:
+        0 20px 45px rgba(15,23,42,.10);
 
-}
+    --shadow-card:
+        0 8px 24px rgba(15,23,42,.06);
 
-a{
+    /* ========= Sidebar ========= */
 
-    text-decoration:none;
+    --sidebar-width:270px;
 
-    color:inherit;
+    /* ========= Navbar ========= */
 
-}
+    --navbar-height:82px;
 
-img{
+    /* ========= Transition ========= */
 
-    max-width:100%;
+    --transition:.30s ease;
 
-    display:block;
+    /* ========= Typography ========= */
 
-}
+    --font:
+        "Inter",
+        "Segoe UI",
+        sans-serif;
 
-button{
+    --fs-xs:.75rem;
+    --fs-sm:.85rem;
+    --fs-md:1rem;
+    --fs-lg:1.1rem;
+    --fs-xl:1.5rem;
+    --fs-2xl:2rem;
+    --fs-3xl:2.7rem;
 
-    font-family:'Poppins',sans-serif;
+    --fw-400:400;
+    --fw-500:500;
+    --fw-600:600;
+    --fw-700:700;
+    --fw-800:800;
 
-}
+    /* ========= Layout ========= */
 
-::-webkit-scrollbar{
-
-    width:8px;
-
-}
-
-::-webkit-scrollbar-thumb{
-
-    background:#CBD5E1;
-
-    border-radius:20px;
+    --spacing-xs:.35rem;
+    --spacing-sm:.7rem;
+    --spacing-md:1rem;
+    --spacing-lg:1.5rem;
+    --spacing-xl:2rem;
+    --spacing-2xl:2.5rem;
 
 }

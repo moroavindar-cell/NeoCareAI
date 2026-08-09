@@ -2,188 +2,198 @@
 // NeoCare AI Dashboard
 // ======================================
 
-// ---------------------------
-// Dashboard Counters
-// ---------------------------
+document.addEventListener("DOMContentLoaded", () => {
 
-function animateValue(id, value){
+    // ============================
+    // Vital Signs Chart
+    // ============================
 
-    let element=document.getElementById(id);
+    const ctx = document.getElementById("vitalChart");
 
-    if(!element) return;
+    if (ctx) {
 
-    let current=0;
+        new Chart(ctx, {
 
-    let increment=Math.ceil(value/40);
+            type: "line",
 
-    let interval=setInterval(()=>{
+            data: {
 
-        current+=increment;
+                labels: [
+                    "08:00",
+                    "09:00",
+                    "10:00",
+                    "11:00",
+                    "12:00",
+                    "13:00",
+                    "14:00"
+                ],
 
-        if(current>=value){
+                datasets: [
 
-            current=value;
+                    {
+                        label: "Heart Rate",
 
-            clearInterval(interval);
+                        data: [122,126,130,128,132,127,129],
 
-        }
+                        borderColor: "#EF4444",
 
-        element.innerText=current;
+                        backgroundColor: "rgba(239,68,68,.10)",
 
-    },20);
+                        tension: .4,
 
-}
+                        fill: true,
 
-// ---------------------------
-// Load Dashboard Data
-// ---------------------------
+                        borderWidth: 3,
 
-function loadDashboard(){
+                        pointRadius: 4
+                    },
 
-    fetch("api/dashboard_stats.php")
+                    {
+                        label: "Temperature",
 
-    .then(response=>response.json())
+                        data: [36.5,36.7,36.8,36.9,36.8,36.7,36.9],
 
-    .then(data=>{
+                        borderColor: "#F59E0B",
 
-        animateValue("totalPatients",parseInt(data.patients));
+                        backgroundColor: "transparent",
 
-        animateValue("stablePatients",parseInt(data.stable));
+                        tension: .4,
 
-        animateValue("warningPatients",parseInt(data.warning));
+                        borderWidth: 3,
 
-        animateValue("criticalPatients",parseInt(data.critical));
+                        pointRadius: 4
+                    },
 
-        animateValue("totalIncubators",parseInt(data.incubators));
+                    {
+                        label: "Oxygen",
+
+                        data: [98,98,99,98,97,98,99],
+
+                        borderColor: "#2563EB",
+
+                        backgroundColor: "transparent",
+
+                        tension: .4,
+
+                        borderWidth: 3,
+
+                        pointRadius: 4
+                    }
+
+                ]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+
+                        position: "top"
+
+                    }
+
+                },
+
+                interaction: {
+
+                    intersect: false,
+
+                    mode: "index"
+
+                },
+
+                scales: {
+
+                    y: {
+
+                        beginAtZero: false,
+
+                        grid: {
+
+                            color: "#EEF2F7"
+
+                        }
+
+                    },
+
+                    x: {
+
+                        grid: {
+
+                            display: false
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    }
+
+    // ============================
+    // Animate Statistic Numbers
+    // ============================
+
+    const counters = document.querySelectorAll(".stat-value");
+
+    counters.forEach(counter => {
+
+        const text = counter.textContent.trim();
+
+        if (isNaN(parseFloat(text))) return;
+
+        const target = parseFloat(text);
+
+        let value = 0;
+
+        const increment = target / 40;
+
+        const update = () => {
+
+            value += increment;
+
+            if (value >= target) {
+
+                counter.textContent = target;
+
+                return;
+
+            }
+
+            counter.textContent = Math.floor(value);
+
+            requestAnimationFrame(update);
+
+        };
+
+        update();
 
     });
 
-}
+    // ============================
+    // Floating Button
+    // ============================
 
-loadDashboard();
+    const floating = document.querySelector(".floating-button");
 
-setInterval(loadDashboard,5000);
+    if (floating) {
 
-// ======================================
-// Vital Signs Chart
-// ======================================
+        floating.addEventListener("click", () => {
 
-const vitalCtx=document.getElementById("vitalChart");
+            alert("Quick Action Menu");
 
-if(vitalCtx){
+        });
 
-new Chart(vitalCtx,{
-
-type:"line",
-
-data:{
-
-labels:["00","04","08","12","16","20"],
-
-datasets:[
-
-{
-
-label:"Heart Rate",
-
-data:[120,124,121,128,126,130],
-
-borderColor:"#2563EB",
-
-backgroundColor:"rgba(37,99,235,.12)",
-
-fill:true,
-
-tension:.4
-
-},
-
-{
-
-label:"Temperature",
-
-data:[36.4,36.7,36.5,36.8,36.9,36.7],
-
-borderColor:"#EF4444",
-
-backgroundColor:"transparent",
-
-tension:.4
-
-}
-
-]
-
-},
-
-options:{
-
-responsive:true,
-
-plugins:{
-
-legend:{
-
-position:"top"
-
-}
-
-}
-
-}
+    }
 
 });
-
-}
-
-// ======================================
-// Status Chart
-// ======================================
-
-const statusCtx=document.getElementById("statusChart");
-
-if(statusCtx){
-
-new Chart(statusCtx,{
-
-type:"doughnut",
-
-data:{
-
-labels:["Stable","Warning","Critical"],
-
-datasets:[{
-
-data:[18,4,2],
-
-backgroundColor:[
-
-"#22C55E",
-
-"#F59E0B",
-
-"#EF4444"
-
-]
-
-}]
-
-},
-
-options:{
-
-plugins:{
-
-legend:{
-
-position:"bottom"
-
-}
-
-}
-
-}
-
-});
-
-}

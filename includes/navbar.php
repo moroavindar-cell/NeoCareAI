@@ -1,20 +1,22 @@
-<div class="topbar">
+<!-- ==========================================
+     NeoCare AI Navbar
+========================================== -->
 
-    <div class="topbar-left">
+<header class="navbar">
+
+    <!-- ================= LEFT ================= -->
+
+    <div class="navbar-left">
 
         <div class="page-title">
 
-            <h1>Dashboard</h1>
+            <h2>Dashboard</h2>
 
-            <p>
-                Real-time monitoring of neonatal incubators and AI predictions.
-            </p>
+            <p>Welcome back, Dr. Sarah 👋</p>
 
         </div>
 
-    </div>
-
-    <div class="topbar-right">
+        <!-- Search -->
 
         <div class="search-box">
 
@@ -22,70 +24,84 @@
 
             <input
                 type="text"
-                id="searchInput"
-                placeholder="Search patients, incubators...">
-
-            <span class="shortcut">
-
-                Ctrl + K
-
-            </span>
-
-        </div>
-
-        <button class="icon-btn">
-
-            <i class="fa-regular fa-bell"></i>
-
-            <span
-                class="notification-badge show"
-                id="notificationBadge">
-
-                2
-
-            </span>
-
-        </button>
-
-        <button class="icon-btn">
-
-            <i class="fa-regular fa-envelope"></i>
-
-        </button>
-
-        <button class="icon-btn" id="themeButton">
-
-            <i class="fa-solid fa-moon"></i>
-
-        </button>
-
-        <div class="date-box">
-
-            <strong id="currentDate"></strong>
-
-            <small id="currentTime"></small>
-
-        </div>
-
-        <div class="profile">
-
-            <img
-                src="assets/images/doctor.jpg"
-                alt="Doctor"
-                onerror="this.src='https://ui-avatars.com/api/?name=Admin';">
-
-            <div class="profile-info">
-
-                <h4>Dr. Admin</h4>
-
-                <span>Neonatal Specialist</span>
-
-            </div>
-
-            <i class="fa-solid fa-chevron-down"></i>
+                placeholder="Search patients, incubators, reports...">
 
         </div>
 
     </div>
 
-</div>
+    <!-- ================= RIGHT ================= -->
+
+    <div class="navbar-right">
+
+        <!-- Calendar -->
+
+        <div class="nav-icon">
+
+            <i class="fa-regular fa-calendar"></i>
+
+        </div>
+
+        <!-- Messages -->
+
+        <div class="nav-icon">
+
+            <i class="fa-regular fa-envelope"></i>
+
+            <span class="badge"></span>
+
+        </div>
+
+        <!-- Notifications -->
+
+        <div class="nav-icon">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <span class="badge"></span>
+
+        </div>
+
+        <!-- Theme -->
+
+        <div class="nav-icon">
+
+            <i class="fa-solid fa-moon"></i>
+
+        </div>
+
+        <!-- Quick Action -->
+
+        <button class="quick-action">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add Patient
+
+        </button>
+
+        <!-- User -->
+
+        <div class="user-profile">
+
+            <div class="user-avatar">
+
+                <img
+                    src="https://i.pravatar.cc/100?img=32"
+                    alt="Doctor">
+
+            </div>
+
+            <div class="user-info">
+
+                <h4>Dr. Sarah Wilson</h4>
+
+                <p>Neonatologist</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>

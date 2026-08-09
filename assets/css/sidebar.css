@@ -1,320 +1,301 @@
 /* ==========================================
-   SIDEBAR
+   NeoCare AI - Sidebar
 ========================================== */
 
 .sidebar{
-
     position:fixed;
-
     top:0;
     left:0;
-
-    width:270px;
+    width:var(--sidebar-width);
     height:100vh;
+    background:linear-gradient(180deg,#081B45 0%,#0E2E73 100%);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:28px 22px;
+    z-index:1000;
+    overflow:hidden;
+    transition:var(--transition);
+}
 
-    background:var(--sidebar);
+/* ================= Logo ================= */
+
+.sidebar-logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:40px;
+}
+
+.sidebar-logo .logo-icon{
+    width:52px;
+    height:52px;
+    border-radius:16px;
+    background:rgba(255,255,255,.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+}
+
+.sidebar-logo h2{
+    color:#fff;
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+.sidebar-logo span{
+    color:rgba(255,255,255,.7);
+    font-size:.85rem;
+}
+
+/* ================= Menu ================= */
+
+.sidebar-menu{
+    flex:1;
+}
+
+.sidebar-menu ul{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.sidebar-menu li{
+    list-style:none;
+}
+
+.sidebar-menu a{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    padding:15px 18px;
+
+    border-radius:16px;
+
+    color:rgba(255,255,255,.80);
+
+    font-weight:500;
+
+    transition:all .3s ease;
+
+}
+
+.sidebar-menu a i{
+
+    width:22px;
+
+    font-size:18px;
+
+    text-align:center;
+
+}
+
+/* Hover */
+
+.sidebar-menu a:hover{
+
+    background:rgba(255,255,255,.10);
 
     color:#fff;
 
-    display:flex;
-    flex-direction:column;
-
-    padding:25px;
-
-    overflow-y:auto;
-
-    z-index:1000;
+    transform:translateX(5px);
 
 }
 
-/* ==========================================
-LOGO
-========================================== */
+/* Active */
 
-.logo{
+.sidebar-menu li.active a{
+
+    background:#fff;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    box-shadow:0 12px 25px rgba(0,0,0,.18);
+
+}
+
+.sidebar-menu li.active a i{
+
+    color:var(--primary);
+
+}
+
+/* Divider */
+
+.sidebar-divider{
+
+    margin:28px 0;
+
+    height:1px;
+
+    background:rgba(255,255,255,.12);
+
+}
+
+/* ================= Bottom Card ================= */
+
+.sidebar-card{
+
+    background:rgba(255,255,255,.10);
+
+    border-radius:22px;
+
+    padding:22px;
+
+    text-align:center;
+
+    backdrop-filter:blur(12px);
+
+}
+
+.sidebar-card i{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:#fff;
+
+    color:var(--primary);
 
     display:flex;
 
     align-items:center;
-
-    gap:15px;
-
-    margin-bottom:45px;
-
-}
-
-.logo-icon{
-
-    width:62px;
-    height:62px;
-
-    border-radius:18px;
-
-    background:linear-gradient(
-        135deg,
-        #2563EB,
-        #3B82F6
-    );
-
-    display:flex;
 
     justify-content:center;
 
-    align-items:center;
-
-    color:white;
+    margin:auto;
 
     font-size:28px;
 
-    flex-shrink:0;
+    margin-bottom:15px;
 
 }
 
-.logo-text h2{
+.sidebar-card h3{
 
-    font-size:34px;
+    color:#fff;
 
-    font-weight:700;
-
-    line-height:1;
-
-}
-
-.logo-text p{
-
-    margin-top:8px;
-
-    color:#94A3B8;
-
-    font-size:14px;
-
-}
-
-/* ==========================================
-SECTION TITLE
-========================================== */
-
-.menu-title{
-
-    display:block;
-
-    margin:
-
-        25px
-        0
-        12px;
-
-    color:#64748B;
-
-    text-transform:uppercase;
-
-    font-size:11px;
-
-    letter-spacing:1px;
-
-}
-
-/* ==========================================
-MENU
-========================================== */
-
-.menu{
-
-    list-style:none;
-
-}
-
-.menu li{
+    font-size:1rem;
 
     margin-bottom:8px;
 
 }
 
-.menu li a{
+.sidebar-card p{
+
+    color:rgba(255,255,255,.75);
+
+    font-size:.85rem;
+
+    margin-bottom:18px;
+
+}
+
+.sidebar-card button{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#fff;
+
+    color:var(--primary);
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.sidebar-card button:hover{
+
+    background:var(--primary-light);
+
+    color:#fff;
+
+}
+
+/* ================= Footer ================= */
+
+.sidebar-footer{
+
+    margin-top:25px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    color:rgba(255,255,255,.6);
+
+    font-size:.82rem;
+
+}
+
+.sidebar-footer .status{
 
     display:flex;
 
     align-items:center;
 
-    gap:15px;
-
-    height:56px;
-
-    padding:0 18px;
-
-    border-radius:16px;
-
-    color:#CBD5E1;
-
-    transition:var(--transition);
-
-    font-size:15px;
-
-    font-weight:500;
+    gap:8px;
 
 }
 
-.menu li a:hover{
+.sidebar-footer .status::before{
 
-    background:#1E293B;
-
-    color:white;
-
-}
-
-.menu li.active a{
-
-    background:var(--primary);
-
-    color:white;
-
-}
-
-.menu li i{
-
-    width:22px;
-
-    text-align:center;
-
-    font-size:18px;
-
-}
-
-/* ==========================================
-BADGES
-========================================== */
-
-.menu-badge{
-
-    margin-left:auto;
-
-    background:#2563EB;
-
-    color:white;
-
-    border-radius:30px;
-
-    padding:
-
-        4px
-        10px;
-
-    font-size:11px;
-
-    font-weight:600;
-
-}
-
-.alert-count{
-
-    margin-left:auto;
-
-    width:22px;
-    height:22px;
-
-    border-radius:50%;
-
-    background:#EF4444;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    color:white;
-
-    font-size:11px;
-
-}
-
-/* ==========================================
-SYSTEM BOX
-========================================== */
-
-.system-box{
-
-    margin-top:auto;
-
-    background:linear-gradient(
-
-        135deg,
-
-        #2563EB,
-
-        #1D4ED8
-
-    );
-
-    border-radius:20px;
-
-    padding:20px;
-
-}
-
-.system-box h4{
-
-    margin-bottom:10px;
-
-    font-size:18px;
-
-}
-
-.system-box p{
-
-    color:#E2E8F0;
-
-    font-size:13px;
-
-    line-height:1.7;
-
-}
-
-/* ==========================================
-ONLINE
-========================================== */
-
-.online{
-
-    margin-top:18px;
-
-    display:flex;
-
-    align-items:center;
-
-    gap:10px;
-
-    font-size:14px;
-
-}
-
-.online span{
+    content:"";
 
     width:10px;
-    height:10px;
 
-    border-radius:50%;
+    height:10px;
 
     background:#22C55E;
 
-    box-shadow:
+    border-radius:50%;
 
-        0 0 10px
-
-        #22C55E;
+    display:block;
 
 }
 
-/* ==========================================
-MAIN CONTENT
-========================================== */
+/* ================= Scroll ================= */
 
-.main-content{
+.sidebar-menu{
 
-    margin-left:270px;
+    overflow-y:auto;
 
-    min-height:100vh;
+    padding-right:4px;
 
-    padding:25px;
+}
+
+.sidebar-menu::-webkit-scrollbar{
+
+    width:5px;
+
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb{
+
+    background:rgba(255,255,255,.20);
+
+    border-radius:20px;
 
 }

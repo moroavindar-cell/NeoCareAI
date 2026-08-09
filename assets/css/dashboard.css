@@ -1,216 +1,1141 @@
 /* ==========================================
+   NeoCare AI Dashboard
+   Part 1 - Main Layout
+========================================== */
+
+/* =============================
    MAIN LAYOUT
-========================================== */
+============================= */
 
-.main-content{
-
-    margin-left:270px;
-
+.main-wrapper{
+    margin-left:var(--sidebar-width);
     min-height:100vh;
-
-    background:#F4F7FC;
-
-    padding:30px;
-
+    background:var(--body-bg);
 }
 
-/* ==========================================
-PAGE CONTAINER
-========================================== */
-
-.dashboard-container{
-
-    width:100%;
-
+.dashboard-content{
+    margin-top:var(--navbar-height);
+    padding:32px;
 }
 
-/* ==========================================
-ROW
-========================================== */
+/* =============================
+   DASHBOARD GRID
+============================= */
 
 .dashboard-grid{
-
     display:grid;
-
-    grid-template-columns:2fr 1fr;
-
-    gap:24px;
-
-    margin-bottom:24px;
-
+    grid-template-columns:2.3fr 1fr;
+    gap:28px;
+    align-items:start;
 }
 
-.second-grid{
-
-    display:grid;
-
-    grid-template-columns:2fr 1fr;
-
-    gap:24px;
-
-    margin-bottom:24px;
-
-}
-
-.third-grid{
-
-    display:grid;
-
-    grid-template-columns:2fr 1fr;
-
-    gap:24px;
-
-}
-
-/* ==========================================
-LEFT
-========================================== */
-
-.left-panel{
-
+.dashboard-left,
+.dashboard-right{
     display:flex;
-
     flex-direction:column;
-
-    gap:24px;
-
+    gap:28px;
 }
 
-/* ==========================================
-RIGHT
-========================================== */
+/* =============================
+   SECTION HEADER
+============================= */
 
-.right-panel{
-
+.section-header{
     display:flex;
-
-    flex-direction:column;
-
-    gap:24px;
-
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
 }
 
-/* ==========================================
-CHART
-========================================== */
-
-#vitalChart{
-
-    width:100%;
-
-    height:340px !important;
-
+.section-title{
+    font-size:1.4rem;
+    font-weight:700;
+    color:var(--gray-900);
 }
 
-/* ==========================================
-SYSTEM STATUS
-========================================== */
+.section-subtitle{
+    font-size:.92rem;
+    color:var(--gray-500);
+}
 
-.system-status-grid{
+/* =============================
+   STATISTICS GRID
+============================= */
 
+.stats-grid{
     display:grid;
-
     grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
 
-    gap:18px;
+/* =============================
+   KPI CARD
+============================= */
+
+.stat-card{
+
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:24px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:var(--shadow-card);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
 
 }
 
-.status-box{
+.stat-card::before{
 
-    background:#F8FAFC;
+    content:"";
 
-    border-radius:18px;
+    position:absolute;
 
-    padding:22px;
+    left:0;
 
-    text-align:center;
+    top:0;
 
-    transition:.3s;
+    width:5px;
 
-    border:1px solid transparent;
+    height:100%;
 
-}
-
-.status-box:hover{
-
-    transform:translateY(-4px);
-
-    border-color:#E2E8F0;
+    background:var(--primary);
 
 }
 
-.status-box i{
+.stat-card:hover{
 
-    font-size:28px;
+    transform:translateY(-6px);
 
-    color:#2563EB;
-
-    margin-bottom:15px;
+    box-shadow:0 20px 40px rgba(15,23,42,.08);
 
 }
 
-.status-box h4{
+.stat-info{
 
-    margin-bottom:8px;
+    display:flex;
 
-    color:#0F172A;
+    flex-direction:column;
 
 }
 
-.status-box p{
+.stat-label{
 
-    color:#16A34A;
+    font-size:.9rem;
+
+    color:var(--gray-500);
+
+    margin-bottom:10px;
+
+}
+
+.stat-value{
+
+    font-size:2rem;
+
+    font-weight:700;
+
+    color:var(--gray-900);
+
+}
+
+.stat-change{
+
+    margin-top:12px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    font-size:.82rem;
 
     font-weight:600;
 
 }
 
-/* ==========================================
-LIVE VALUES
-========================================== */
+.stat-change.up{
 
-.live-cards h2{
+    color:var(--success);
+
+}
+
+.stat-change.down{
+
+    color:var(--danger);
+
+}
+
+/* =============================
+   ICON
+============================= */
+
+.stat-icon{
+
+    width:68px;
+
+    height:68px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+}
+
+/* Colors */
+
+.icon-blue{
+
+    background:rgba(37,99,235,.12);
+
+    color:var(--primary);
+
+}
+
+.icon-green{
+
+    background:rgba(16,185,129,.12);
+
+    color:var(--success);
+
+}
+
+.icon-orange{
+
+    background:rgba(245,158,11,.15);
+
+    color:var(--warning);
+
+}
+
+.icon-red{
+
+    background:rgba(239,68,68,.12);
+
+    color:var(--danger);
+
+}
+
+/* =============================
+   LARGE GRID
+============================= */
+
+.content-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+
+}
+
+/* =============================
+   DASHBOARD CARD
+============================= */
+
+.dashboard-card{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:25px;
+
+    box-shadow:var(--shadow-card);
+
+}
+
+.dashboard-card-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+.dashboard-card-title{
+
+    font-size:1.1rem;
 
     font-weight:700;
 
+    color:var(--gray-900);
+
 }
 
-.live-cards small{
+.dashboard-card-subtitle{
 
-    display:block;
+    font-size:.85rem;
 
-    margin-top:5px;
+    color:var(--gray-500);
+
+}
+
+/* =============================
+   FILTER BUTTON
+============================= */
+
+.filter-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding:10px 18px;
+
+    background:var(--gray-50);
+
+    border:1px solid var(--gray-200);
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.filter-btn:hover{
+
+    background:white;
+
+    border-color:var(--primary);
+
+}
+
+/* =============================
+   RIGHT COLUMN
+============================= */
+
+.right-column{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:24px;
+
+}
+
+/* =============================
+   PLACEHOLDER
+============================= */
+
+.placeholder{
+
+    height:320px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border:2px dashed var(--gray-300);
+
+    border-radius:20px;
+
+    color:var(--gray-400);
+
+    font-size:1rem;
+
+    background:var(--gray-50);
+
+}
+
+/* =============================
+   ANIMATION
+============================= */
+
+.dashboard-card,
+.stat-card{
+
+    animation:fadeIn .6s ease;
+
+}
+/* ==========================================
+   NeoCare AI Dashboard
+   Part 2 - Charts & Monitoring
+========================================== */
+
+/* =============================
+   CHART CARD
+============================= */
+
+.chart-card{
+    background:#fff;
+    border-radius:22px;
+    padding:24px;
+    box-shadow:var(--shadow-card);
+}
+
+.chart-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.chart-title{
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--gray-900);
+}
+
+.chart-actions{
+    display:flex;
+    gap:10px;
+}
+
+.chart-btn{
+    border:none;
+    background:var(--gray-100);
+    color:var(--gray-600);
+    padding:8px 14px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.chart-btn:hover,
+.chart-btn.active{
+    background:var(--primary);
+    color:#fff;
+}
+
+.chart-container{
+    height:340px;
+    width:100%;
+    position:relative;
+}
+
+/* =============================
+   MINI METRICS
+============================= */
+
+.metrics-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.metric-card{
+    background:#fff;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:var(--shadow-card);
+    transition:.3s;
+}
+
+.metric-card:hover{
+    transform:translateY(-4px);
+}
+
+.metric-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.metric-title{
+    font-size:.9rem;
+    color:var(--gray-500);
+}
+
+.metric-icon{
+    width:46px;
+    height:46px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+}
+
+.metric-value{
+    font-size:2rem;
+    font-weight:700;
+    color:var(--gray-900);
+}
+
+.metric-unit{
+    font-size:.95rem;
+    color:var(--gray-500);
+}
+
+.metric-progress{
+    margin-top:18px;
+}
+
+.progress-bar{
+    width:100%;
+    height:8px;
+    border-radius:50px;
+    background:var(--gray-200);
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    border-radius:50px;
+}
+
+.progress-blue{
+    background:var(--primary);
+}
+
+.progress-green{
+    background:var(--success);
+}
+
+.progress-orange{
+    background:var(--warning);
+}
+
+.progress-red{
+    background:var(--danger);
+}
+
+/* =============================
+   LIVE MONITOR
+============================= */
+
+.monitor-card{
+    background:#fff;
+    border-radius:24px;
+    box-shadow:var(--shadow-card);
+    padding:24px;
+}
+
+.monitor-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.monitor-title{
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.monitor-status{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:var(--success);
+    font-weight:600;
+}
+
+.monitor-status::before{
+    content:"";
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:var(--success);
+}
+
+.monitor-image{
+    width:100%;
+    height:220px;
+    border-radius:18px;
+    overflow:hidden;
+    margin-bottom:22px;
+}
+
+.monitor-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =============================
+   VITAL SIGNS
+============================= */
+
+.vital-list{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.vital-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.vital-left{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.vital-icon{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+}
+
+.vital-name{
+    font-size:.92rem;
+    color:var(--gray-500);
+}
+
+.vital-value{
+    font-size:1.15rem;
+    font-weight:700;
+    color:var(--gray-900);
+}
+
+/* =============================
+   DEVICE STATUS
+============================= */
+
+.device-status{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.device-box{
+    background:var(--gray-50);
+    border-radius:16px;
+    padding:16px;
+    text-align:center;
+}
+
+.device-box h4{
+    margin-bottom:6px;
+    font-size:1rem;
+}
+
+.device-box span{
+    font-size:.85rem;
+    color:var(--gray-500);
+}
+
+.device-online{
+    color:var(--success);
+}
+
+.device-warning{
+    color:var(--warning);
+}
+
+.device-offline{
+    color:var(--danger);
+}
+
+/* =============================
+   AI PANEL
+============================= */
+
+.ai-card{
+    background:linear-gradient(135deg,#2563EB,#4F46E5);
+    color:#fff;
+    border-radius:24px;
+    padding:24px;
+}
+
+.ai-card h3{
+    color:#fff;
+    margin-bottom:10px;
+}
+
+.ai-card p{
+    color:rgba(255,255,255,.85);
+    margin-bottom:20px;
+}
+
+.ai-score{
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:15px;
+}
+
+.ai-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:#fff;
+    color:var(--primary);
+    font-weight:700;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.ai-btn:hover{
+    transform:translateY(-2px);
+}
+/* ==========================================
+   NeoCare AI Dashboard
+   Part 3 - Tables, Alerts & Animations
+========================================== */
+
+/* ==========================================
+   RECENT PATIENTS
+========================================== */
+
+.patients-card{
+    background:#fff;
+    border-radius:22px;
+    padding:24px;
+    box-shadow:var(--shadow-card);
+}
+
+.patients-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.patients-title{
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.view-all{
+    color:var(--primary);
+    font-weight:600;
+    cursor:pointer;
+}
+
+.patient-avatar{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.patient-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.patient-name{
+    font-weight:600;
+    color:var(--gray-900);
+}
+
+.patient-id{
+    font-size:.82rem;
+    color:var(--gray-500);
+}
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.status-badge{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:6px 14px;
+
+    border-radius:50px;
+
+    font-size:.82rem;
+
+    font-weight:600;
+
+}
+
+.status-normal{
+
+    background:#ECFDF5;
+
+    color:#10B981;
+
+}
+
+.status-warning{
+
+    background:#FEF3C7;
+
+    color:#F59E0B;
+
+}
+
+.status-critical{
+
+    background:#FEE2E2;
+
+    color:#EF4444;
 
 }
 
 /* ==========================================
-PANEL SPACING
+   ALERTS PANEL
 ========================================== */
 
-.panel:last-child{
+.alert-card{
 
-    margin-bottom:0;
+    background:#fff;
+
+    border-radius:22px;
+
+    padding:24px;
+
+    box-shadow:var(--shadow-card);
+
+}
+
+.alert-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+.alert-item{
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:16px;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:var(--gray-50);
+
+    transition:.3s;
+
+}
+
+.alert-item:hover{
+
+    background:#fff;
+
+    transform:translateX(6px);
+
+}
+
+.alert-icon{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:14px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:18px;
+
+    color:#fff;
+
+}
+
+.alert-danger{
+
+    background:var(--danger);
+
+}
+
+.alert-warning{
+
+    background:var(--warning);
+
+}
+
+.alert-success{
+
+    background:var(--success);
+
+}
+
+.alert-content h4{
+
+    margin-bottom:5px;
+
+    font-size:1rem;
+
+}
+
+.alert-content p{
+
+    font-size:.86rem;
+
+    color:var(--gray-500);
 
 }
 
 /* ==========================================
-SMALL ANIMATION
+   QUICK ACTIONS
 ========================================== */
 
-.panel{
+.quick-actions{
 
-    animation:fadeIn .5s ease;
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:18px;
 
 }
 
-@keyframes fadeIn{
+.quick-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:22px;
+
+    box-shadow:var(--shadow-card);
+
+    text-align:center;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+}
+
+.quick-card:hover{
+
+    transform:translateY(-6px);
+
+}
+
+.quick-card i{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    margin:auto;
+
+    margin-bottom:16px;
+
+    font-size:24px;
+
+    background:rgba(37,99,235,.12);
+
+    color:var(--primary);
+
+}
+
+.quick-card h4{
+
+    margin-bottom:8px;
+
+}
+
+.quick-card p{
+
+    font-size:.85rem;
+
+}
+
+/* ==========================================
+   TIMELINE
+========================================== */
+
+.timeline{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.timeline-item{
+
+    display:flex;
+
+    gap:16px;
+
+}
+
+.timeline-dot{
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    margin-top:6px;
+
+    position:relative;
+
+}
+
+.timeline-dot::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:14px;
+
+    left:50%;
+
+    width:2px;
+
+    height:48px;
+
+    transform:translateX(-50%);
+
+    background:var(--gray-300);
+
+}
+
+.timeline-item:last-child .timeline-dot::after{
+
+    display:none;
+
+}
+
+.timeline-content h4{
+
+    font-size:1rem;
+
+    margin-bottom:4px;
+
+}
+
+.timeline-content span{
+
+    color:var(--gray-500);
+
+    font-size:.85rem;
+
+}
+
+/* ==========================================
+   FLOATING BUTTON
+========================================== */
+
+.floating-button{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    box-shadow:0 15px 30px rgba(37,99,235,.35);
+
+    transition:.35s;
+
+    z-index:999;
+
+}
+
+.floating-button:hover{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================
+   HOVER EFFECTS
+========================================== */
+
+.dashboard-card:hover,
+.chart-card:hover,
+.monitor-card:hover,
+.alert-card:hover,
+.patients-card:hover{
+
+    box-shadow:0 25px 50px rgba(15,23,42,.08);
+
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes slideUp{
 
     from{
 
         opacity:0;
 
-        transform:translateY(15px);
+        transform:translateY(30px);
 
     }
 
@@ -224,28 +1149,6 @@ SMALL ANIMATION
 
 }
 
-/* ==========================================
-CARD HOVER
-========================================== */
-
-.panel:hover{
-
-    box-shadow:
-
-        0 20px 45px rgba(15,23,42,.10);
-
-}
-
-/* ==========================================
-LIVE BADGE
-========================================== */
-
-.live-badge{
-
-    animation:pulse 1.8s infinite;
-
-}
-
 @keyframes pulse{
 
     0%{
@@ -256,7 +1159,7 @@ LIVE BADGE
 
     50%{
 
-        transform:scale(1.05);
+        transform:scale(1.08);
 
     }
 
@@ -268,18 +1171,18 @@ LIVE BADGE
 
 }
 
-/* ==========================================
-TABLE FIX
-========================================== */
+.monitor-status::before{
 
-.patient-table{
-
-    min-width:900px;
+    animation:pulse 2s infinite;
 
 }
 
-.panel{
+.dashboard-card,
+.chart-card,
+.monitor-card,
+.alert-card,
+.quick-card{
 
-    overflow-x:auto;
+    animation:slideUp .5s ease;
 
 }
