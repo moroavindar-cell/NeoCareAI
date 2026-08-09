@@ -1,0 +1,31 @@
+/* =========================================================
+   NeoCare AI — Responsive breakpoints
+========================================================= */
+
+@media (max-width: 1280px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .charts-row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed; left: 0; top: 0;
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .navbar { flex-wrap: wrap; height: auto; padding: var(--gap-md); gap: var(--gap-sm); }
+  .navbar-search { order: 3; max-width: none; width: 100%; }
+  .dashboard { padding: 0 var(--gap-md) var(--gap-xl); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .navbar-title { font-size: var(--fs-xl); }
+  .navbar-profile-text { display: none; }
+  .quick-actions-grid { grid-template-columns: 1fr; }
+  .vitals-grid { grid-template-columns: 1fr 1fr; }
+}

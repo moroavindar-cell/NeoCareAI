@@ -1,0 +1,32 @@
+/* =========================================================
+   NeoCare AI — Alerts list
+========================================================= */
+
+.alerts-list { display: flex; flex-direction: column; gap: 0.6rem; }
+
+.alert-row {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+}
+.alert-row.tone-critical { background: var(--color-critical-50); border-color: rgba(239,68,68,0.15); }
+.alert-row.tone-warning  { background: var(--color-warning-50); border-color: rgba(245,158,11,0.15); }
+.alert-row.tone-info     { background: var(--color-brand-50);   border-color: rgba(59,111,245,0.15); }
+
+.alert-row-icon {
+  width: 30px; height: 30px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.alert-row.tone-critical .alert-row-icon { background: rgba(239,68,68,0.15); color: var(--color-critical-600); }
+.alert-row.tone-warning .alert-row-icon  { background: rgba(245,158,11,0.18); color: var(--color-warning-600); }
+.alert-row.tone-info .alert-row-icon     { background: rgba(59,111,245,0.15); color: var(--color-brand-600); }
+.alert-row-icon .icon { width: 15px; height: 15px; }
+
+.alert-row-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; }
+.alert-row-title { font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+.alert-row-detail { font-size: 0.6875rem; color: var(--color-text-secondary); line-height: 1.4; }
+.alert-row-time { font-size: 0.6875rem; color: var(--color-text-muted); white-space: nowrap; flex-shrink: 0; }

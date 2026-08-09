@@ -1,37 +1,15 @@
 <?php
+/**
+ * includes/config.php
+ * App-wide constants and bootstrap. Wire up your DB connection here.
+ */
+declare(strict_types=1);
 
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
+define('APP_NAME', 'NeoCare AI');
+define('BASE_PATH', dirname(__DIR__));
 
-session_start();
-
-try {
-
-    $databaseUrl = getenv("DATABASE_URL");
-
-    if (!$databaseUrl) {
-        throw new Exception("DATABASE_URL not found");
-    }
-
-    $db = parse_url($databaseUrl);
-
-    $host = $db["host"];
-    $port = $db["port"];
-    $dbname = ltrim($db["path"], "/");
-    $username = $db["user"];
-    $password = $db["pass"];
-
-    $conn = new PDO(
-        "pgsql:host=$host;port=$port;dbname=$dbname",
-        $username,
-        $password
-    );
-
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-
-} catch (Exception $e) {
-
-    die("Database Error : " . $e->getMessage());
-
-}
+// Example DB config — replace with real credentials via environment variables.
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME', getenv('DB_NAME') ?: 'neocare_ai');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
